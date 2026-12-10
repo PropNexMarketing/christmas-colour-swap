@@ -185,9 +185,8 @@ const I18N = {
     notIn:"抽签已经开始了，但你没在名单里。请找主持人。", noResult:"这次抽签没有你的结果。请找主持人。",
     spinH:n=>"嗨 "+n+"，转一下看你要送谁", spinP:"转盘上是其他同事的名字。结果只有你看得到。", spin:"转！", spinning:"转转转……", seeCard:"看 TA 的心愿单",
     giveTo:"你要送给", dtWish:"TA 的心愿单", wishEmpty:"TA 没写心愿单，靠你的观察力了", budget:"预算：RM50–100",
-    copyTask:"复制我的任务", copiedTask:"已复制，私下发给自己", doneTip:"建议截图保存这张卡，别给别人看。", replay:"再看一次转盘",
+    copyTask:"复制我的任务", copiedTask:"已复制，私下发给自己", doneTip:"建议截图保存这张卡，别给别人看。",
     taskHead:"🎁 圣诞交换礼物：我的任务（别给别人看）", taskTo:"送给：", taskWish:"TA 的心愿单：", taskBudget:"预算：RM50–100",
-    partyH:"交换日怎么玩", party:["主持人随便点一个人先开始，他把礼物送给自己抽到的人。","收到礼物的人，接着送出他准备的那份。一直接力，最后会回到第一个人。","有人当天不能来，请他提前把礼物交给主持人代送。"],
     /* host */
     hbHost:"🔑 这是主持人后台，只有用后台链接打开才看得到", hbPreview:"👀 看同事看到的画面", hbGuest:"👀 这就是同事看到的画面", hbBack:"回到后台",
     hostH:"主持人后台", hostP:"这是你的后台链接，只有你有，别发给别人（建议先收藏）。同事用的是下面 ③ 那条链接，他们只会看到三步：输入名字、写心愿单、转转盘。你自己也参加的话，在上面输入你的名字。",
@@ -228,9 +227,8 @@ const I18N = {
     notIn:"The draw has started, but you're not on the list. Please talk to the host.", noResult:"There's no result for you in this draw. Please talk to the host.",
     spinH:n=>"Hi "+n+", spin to see who you're giving to", spinP:"The wheel has everyone else's names. Only you can see your result.", spin:"Spin!", spinning:"Spinning…", seeCard:"See their wish list",
     giveTo:"You're giving to", dtWish:"Their wish list", wishEmpty:"They didn't write one. Time for some detective work.", budget:"Budget: RM50–100",
-    copyTask:"Copy my task", copiedTask:"Copied. Send it to yourself privately.", doneTip:"Take a screenshot of this card and keep it to yourself.", replay:"Watch the wheel again",
+    copyTask:"Copy my task", copiedTask:"Copied. Send it to yourself privately.", doneTip:"Take a screenshot of this card and keep it to yourself.",
     taskHead:"🎁 Christmas gift swap: my task (keep it secret)", taskTo:"Give to: ", taskWish:"Their wish list: ", taskBudget:"Budget: RM50–100",
-    partyH:"How the exchange works", party:["The host picks anyone to start. They give their gift to the person they drew.","Whoever receives a gift gives out the one they prepared next. Keep going until it comes back to the first person.","If someone can't come on the day, ask them to hand their gift to the host beforehand."],
     hbHost:"🔑 Host admin: only visible through the admin link", hbPreview:"👀 See what colleagues see", hbGuest:"👀 This is exactly what colleagues see", hbBack:"Back to admin",
     hostH:"Host admin", hostP:"This is your admin link. Only you have it, so don't share it (bookmark it). Colleagues use the link in ③ below and only see three steps: type their name, write a wish list, spin. If you're joining too, type your name above.",
     useLink:"Please open the private link the host sent you.", needLinks:"Want a private link for each person (optional)?", makeLinks:"Make private links", linksMade:"Private links made", fallbackH:"Private link not working?", fallbackP:"You can type your name below instead.",
@@ -513,10 +511,8 @@ function cardView(){
       el("div",{class:"wishbox"}, el("p",{class:"eyebrow"},T("dtWish")), el("p",{class:"wishtext"+(wish?"":" muted")}, wish || T("wishEmpty"))),
       el("p",{class:"small muted"},T("budget"))),
     el("div",{class:"row center"},
-      el("button",{class:"btn",type:"button",onclick:()=>copy(task(), T("copiedTask"))}, T("copyTask")),
-      el("button",{class:"btn onnight",type:"button",onclick:()=>{ local.set(doneKey(), "0"); renderMe(true); }}, T("replay"))),
-    el("p",{class:"tip"},T("doneTip")),
-    el("div",{class:"box"}, el("h3",null,T("partyH")), el("ol",{class:"howto"}, T("party").map(t=>el("li",null,t)))));
+      el("button",{class:"btn",type:"button",onclick:()=>copy(task(), T("copiedTask"))}, T("copyTask"))),
+    el("p",{class:"tip"},T("doneTip")));
 }
 
 /* ---------- host desk (only on the admin link) ---------- */
