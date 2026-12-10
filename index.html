@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>圣诞颜色交换礼物 · Christmas Colour Gift Swap</title>
+<title>圣诞交换礼物 · Christmas Gift Swap</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
@@ -153,6 +153,13 @@ ol.howto{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 a.btn{text-decoration:none;display:inline-block}
 .btn.wa{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
 .code{font-family:var(--display);font-weight:800;letter-spacing:.08em}
+.pairs{width:100%;border-collapse:collapse;font-size:14px}
+.pairs th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+.pairs td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.pairs td.n{color:var(--muted);font-variant-numeric:tabular-nums}
+.pairs td.wish{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.wishbox{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.wishtext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 .visitor{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;color:var(--frost);font-size:13px}
 </style>
 </head>
@@ -174,7 +181,7 @@ a.btn{text-decoration:none;display:inline-block}
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
-      <h1 id="t-title">圣诞颜色交换礼物</h1>
+      <h1 id="t-title">圣诞交换礼物</h1>
       <p class="subtitle" id="t-sub"></p>
     </div>
     <div class="rules" id="rules"></div>
@@ -189,18 +196,7 @@ a.btn{text-decoration:none;display:inline-block}
 <script>
 (function(){
 "use strict";
-const COLOURS = [
-  {id:"red",zh:"红",en:"Red",hex:"#D7263D"},{id:"orange",zh:"橙",en:"Orange",hex:"#F28C28"},
-  {id:"yellow",zh:"黄",en:"Yellow",hex:"#F6C90E"},{id:"green",zh:"绿",en:"Green",hex:"#2E9E5B"},
-  {id:"blue",zh:"蓝",en:"Blue",hex:"#2F6BD8"},{id:"purple",zh:"紫",en:"Purple",hex:"#7B4FC9"},
-  {id:"pink",zh:"粉",en:"Pink",hex:"#F48FB1"},{id:"brown",zh:"棕",en:"Brown",hex:"#8B5A3C"},
-  {id:"black",zh:"黑",en:"Black",hex:"#1E1E1E"},{id:"white",zh:"白",en:"White",hex:"#F7F7F2"},
-  {id:"gold",zh:"金",en:"Gold",hex:"#D4AF37"},{id:"silver",zh:"银",en:"Silver",hex:"#C0C4CC"},
-  {id:"grey",zh:"灰",en:"Grey",hex:"#8E959C"},{id:"sky",zh:"天蓝",en:"Sky Blue",hex:"#7EC8F2"}
-];
-const DEFAULT_ON = COLOURS.slice(0,12).map(c=>c.id);
 const NAME_TONES = ["#1C5C4A","#EFE8D6","#A8322D"];
-const colourById = id => COLOURS.find(c=>c.id===id) || null;
 
 /* ---------- language ---------- */
 const LANG_KEY = "xmas-swap-lang";
@@ -208,77 +204,69 @@ let LANG = "zh";
 try{ const v = localStorage.getItem(LANG_KEY); if(v === "en" || v === "zh") LANG = v; }catch(e){}
 const I18N = {
   zh: {
-    title:"圣诞颜色交换礼物", subtitle:"Department Christmas Party · Colour Gift Swap",
-    rule1b:"抽 1 个颜色", rule1s:"你会收到这个颜色的礼物", rule2b:"1 好 + 1 坏", rule2s:"买给你抽到的人，要是他的颜色", rule3s:"两样加起来，不能低于 RM30",
-    fine:"Ho ho ho · 圣诞快乐", copied:"已复制", copyFail:"复制不了，请手动选取文字", yes:"确定", cancel:"取消", wheelAria:"转盘", notSet:"未定", notWritten:"没写",
-    bad:["温和（实用的坏）","搞笑","放马过来"], badShort:["温和","搞笑","放马过来"],
+    title:"圣诞交换礼物", subtitle:"Department Christmas Party · Gift Swap",
+    rule1b:"抽 1 个人", rule1s:"转盘决定你送谁", rule2b:"看心愿单", rule2s:"照 TA 的心愿单买礼物", rule3s:"礼物预算",
+    fine:"Ho ho ho · 圣诞快乐", copied:"已复制", copyFail:"复制不了，请手动选取文字", yes:"确定", cancel:"取消", wheelAria:"转盘", notWritten:"没写",
     evDate:"交换日", evPlace:"地点", evNote:"备注",
     /* host */
     visitor:"收到私人链接的同事：请打开主持人私下发给你的那条链接，不是这个页面。",
-    hostEyebrow:"主持人页面", hostH:"4 步搞定抽签", hostP:"资料只存在这部手机/电脑里。抽完签后，每个人会得到一条私人链接，你用 WhatsApp 私下发给本人，他们打开就能自己转转盘。",
-    s1:"① 名单 + 心愿单", s1p:"每人一格。心愿单可以先在群里收集，再贴进来，可不填。你自己也要加进名单。",
-    people:n=>n+" 人", phName:"名字", phWant:"想要 / 最近缺的", phAvoid:"千万别送", lBad:"坏礼物尺度", addPerson:"＋ 加一个人", remove:"移除",
-    s2:"② 颜色池", s2p:n=>"转盘上会显示这些颜色，至少要 "+n+" 个（和人数一样多）。点一下加入或移出。",
-    s3:"③ 活动资料", s3p:"会显示在每个人的私人页面上方。", phDate:"例：12月19日（五）午餐时间", phPlace:"例：办公室会议室", phNote:"例：坏礼物不要是吃的",
-    s4:"④ 抽签 + 发链接",
-    pMin:"至少要 3 个人。", pBlank:"有人的名字是空的。", pDup:n=>"名字重复了："+n+"。加个姓或缩写分开。", pColours:(k,n)=>"颜色池只有 "+k+" 个颜色，比人数（"+n+"）少，再加几个。",
+    hostEyebrow:"主持人页面", hostH:"3 步搞定抽签", hostP:"资料只存在这部手机/电脑里。抽完签后，每个人会得到一条私人链接，你用 WhatsApp 私下发给本人，他们打开就能自己转转盘。",
+    s1:"① 名单 + 心愿单", s1p:"每人一格：名字，加上 TA 想要的东西（可以写几样）。心愿单可以先在群里收集，再贴进来。你自己也要加进名单。",
+    people:n=>n+" 人", phName:"名字", phWant:"心愿单：想要的东西，可以写几样", addPerson:"＋ 加一个人", remove:"移除",
+    s2:"② 活动资料", s2p:"会显示在每个人的私人页面上方。", phDate:"例：12月19日（五）午餐时间", phPlace:"例：办公室会议室", phNote:"例：不要送吃的",
+    s3:"③ 抽签 + 发链接",
+    pMin:"至少要 3 个人。", pBlank:"有人的名字是空的。", pDup:n=>"名字重复了："+n+"。加个姓或缩写分开。",
+    pNoWish:n=>"还没写心愿单："+n+"。可以照样抽，但抽到 TA 的人就要自己猜了。",
     drawBtn:n=>"抽签，生成 "+n+" 条私人链接", drawOk:"抽好了！把每条链接私下发给本人。",
     linksH:code=>"私人链接（抽签编号 "+code+"）", linksP:"每条链接只属于名字上的那个人。用 WhatsApp 私下发给本人。别自己点开别人的链接，不然你会看到他的结果。",
     copyLink:"复制链接", wa:"WhatsApp 发送", linkCopied:n=>"已复制 "+n+" 的链接",
     waMsg:(n,u)=>"🎄 圣诞交换礼物抽签\n"+n+"，这是你的私人链接（别转发给别人）：\n"+u,
     stale:"名单或资料在抽签后改过了，链接里还是旧的。要更新就按「重新抽签」。",
+    pairsH:"查看全部配对（只给主持人看）", pairsP:"按送礼顺序排好：交换日从第 1 个人开始，他送给第 2 个，接着第 2 个送给第 3 个……最后一个送回第 1 个。别给别人看。",
+    thGiver:"送礼人", thTo:"送给", thWish:"TA 的心愿单", copyPairs:"复制配对表", pairsCopied:"已复制配对表", pairsTitle:"🎄 圣诞交换礼物配对（主持人用，别外传）", wantLbl:"心愿单：",
     redraw:"重新抽签", redrawQ:"重新抽签后，旧链接的结果就不算了，要把新链接重新发给每个人。确定？",
     /* person */
-    badLink:"这个链接打不开", badLinkP:"链接可能复制不完整。请向主持人要一条新的。",
-    prog:["转颜色","转对象","买礼物"], progAria:"你的进度",
-    yourLink:c=>"你的私人链接 · 编号 "+c, introH:n=>"嗨 "+n+"，转两个转盘吧", introP:"先转出你的颜色，再转出你要送礼物给谁。这个链接只属于你，别转发给别人。",
-    wheelColour:"颜色转盘", wheelName:"送礼对象转盘", start:"开始", spin:"转！", spinning:"转转转……", spinColourT:"转出你的颜色",
-    yourColourIs:c=>"你的颜色是 "+c.zh+" "+c.en, nextName:"下一步：抽送礼对象", spinNameT:"你要送礼物给……", seeCard:"看我的任务卡",
-    giveTo:"你要送给", buy:c=>"买 "+c.zh+"色 · "+c.en, buyRule:"1 个好礼物 + 1 个坏礼物，两样加起来 RM30–50",
-    dtWant:"TA 想要", wantEmpty:"没写，靠你的观察力了", dtAvoid:"千万别送", dtBad:"坏礼物尺度",
-    mine1:"你自己的颜色：", mine2:"（你会收到这个颜色的礼物）",
+    badLink:"这个链接打不开", badLinkP:"链接可能复制不完整，或是旧版本的链接。请向主持人要一条新的。",
+    prog:["转出对象","买礼物"], progAria:"你的进度",
+    yourLink:c=>"你的私人链接 · 编号 "+c, introH:n=>"嗨 "+n+"，转一下看你要送谁", introP:"转盘上是其他同事的名字。这个链接只属于你，别转发给别人。",
+    spin:"转！", spinning:"转转转……", seeCard:"看 TA 的心愿单",
+    giveTo:"你要送给", dtWish:"TA 的心愿单", wishEmpty:"TA 没写心愿单，靠你的观察力了", budget:"预算：RM30–50",
     copyTask:"复制我的任务", copiedTask:"已复制，私下发给自己", doneTip:"建议截图保存这张卡，别给别人看。", replay:"再看一次转盘",
-    taskHead:"🎁 圣诞交换礼物：我的任务（别给别人看）", taskTo:"送给：", taskColour:"要买的颜色：", taskBuy:"要买：1 个好礼物 + 1 个坏礼物，两样都要是这个颜色",
-    taskBudget:"预算：两样加起来 RM30–50（不能低于 RM30）", taskWant:"TA 想要：", taskAvoid:"千万别送：", taskBad:"坏礼物尺度：", taskMine:c=>"（我自己的颜色："+c+"）",
-    partyH:"交换日怎么玩", party:["主持人随便点一个人先开始，他把礼物送给自己抽到的人。","收到礼物的人，接着送出他准备的那份。一直接力，最后会回到第一个人。","每份先拆坏礼物，大家猜是谁送的，再拆好礼物。","有人当天不能来，请他提前把礼物交给主持人代送。"]
+    taskHead:"🎁 圣诞交换礼物：我的任务（别给别人看）", taskTo:"送给：", taskWish:"TA 的心愿单：", taskBudget:"预算：RM30–50",
+    partyH:"交换日怎么玩", party:["主持人随便点一个人先开始，他把礼物送给自己抽到的人。","收到礼物的人，接着送出他准备的那份。一直接力，最后会回到第一个人。","有人当天不能来，请他提前把礼物交给主持人代送。"]
   },
   en: {
-    title:"Christmas Colour Gift Swap", subtitle:"Department Christmas Party",
-    rule1b:"Draw 1 colour", rule1s:"you'll receive gifts in it", rule2b:"1 good + 1 bad", rule2s:"for the person you draw, in their colour", rule3s:"for both gifts, at least RM30",
-    fine:"Ho ho ho · Merry Christmas", copied:"Copied", copyFail:"Couldn't copy. Select the text by hand.", yes:"Yes", cancel:"Cancel", wheelAria:"Wheel", notSet:"Not set", notWritten:"Not filled in",
-    bad:["Mild (useful but bad)","Funny","Bring it on"], badShort:["Mild","Funny","Bring it on"],
+    title:"Christmas Gift Swap", subtitle:"Department Christmas Party",
+    rule1b:"Draw 1 person", rule1s:"the wheel picks who you give to", rule2b:"Check their wish list", rule2s:"buy them something from it", rule3s:"gift budget",
+    fine:"Ho ho ho · Merry Christmas", copied:"Copied", copyFail:"Couldn't copy. Select the text by hand.", yes:"Yes", cancel:"Cancel", wheelAria:"Wheel", notWritten:"Not filled in",
     evDate:"Swap day", evPlace:"Where", evNote:"Note",
     visitor:"Colleagues: please open the private link the host sent you, not this page.",
-    hostEyebrow:"Host page", hostH:"The draw in 4 steps", hostP:"Everything stays on this phone or computer. After the draw, each person gets a private link. Send it to them privately on WhatsApp, and they open it to spin the wheels themselves.",
-    s1:"① Names + wish lists", s1p:"One box per person. You can collect wish lists in the group first and paste them in (optional). Add yourself too.",
-    people:n=>n+(n===1?" person":" people"), phName:"Name", phWant:"What they'd like", phAvoid:"Please don't give", lBad:"Bad gift level", addPerson:"+ Add a person", remove:"Remove",
-    s2:"② Colour pool", s2p:n=>"These colours show on the wheel. You need at least "+n+" (one per person). Tap to add or remove.",
-    s3:"③ Swap details", s3p:"These show at the top of everyone's private page.", phDate:"e.g. Fri 19 Dec, lunchtime", phPlace:"e.g. office meeting room", phNote:"e.g. no food as the bad gift",
-    s4:"④ Draw + send links",
-    pMin:"You need at least 3 people.", pBlank:"Someone's name is empty.", pDup:n=>"Same name twice: "+n+". Add a surname or an initial.", pColours:(k,n)=>"The colour pool has only "+k+" colours, fewer than the "+n+" people. Add a few more.",
+    hostEyebrow:"Host page", hostH:"The draw in 3 steps", hostP:"Everything stays on this phone or computer. After the draw, each person gets a private link. Send it to them privately on WhatsApp, and they open it to spin the wheel themselves.",
+    s1:"① Names + wish lists", s1p:"One box per person: their name, plus what they'd like (a few things is fine). You can collect wish lists in the group first and paste them in. Add yourself too.",
+    people:n=>n+(n===1?" person":" people"), phName:"Name", phWant:"Wish list: what they'd like, a few things is fine", addPerson:"+ Add a person", remove:"Remove",
+    s2:"② Swap details", s2p:"These show at the top of everyone's private page.", phDate:"e.g. Fri 19 Dec, lunchtime", phPlace:"e.g. office meeting room", phNote:"e.g. no food, please",
+    s3:"③ Draw + send links",
+    pMin:"You need at least 3 people.", pBlank:"Someone's name is empty.", pDup:n=>"Same name twice: "+n+". Add a surname or an initial.",
+    pNoWish:n=>"No wish list yet: "+n+". You can still draw, but whoever draws them will have to guess.",
     drawBtn:n=>"Draw and make "+n+" private links", drawOk:"Done! Send each link privately to its person.",
     linksH:code=>"Private links (draw code "+code+")", linksP:"Each link belongs only to the person named. Send it to them privately on WhatsApp. Don't open other people's links yourself, or you'll see their result.",
     copyLink:"Copy link", wa:"Send on WhatsApp", linkCopied:n=>"Copied "+n+"'s link",
     waMsg:(n,u)=>"🎄 Christmas gift swap draw\n"+n+", here's your private link (don't share it):\n"+u,
     stale:"The list or details changed after the draw, so the links still have the old ones. Press “Redraw” to update.",
+    pairsH:"See all pairs (host only)", pairsP:"In giving order: on swap day, #1 gives to #2, then #2 gives to #3, and so on, until the last one gives back to #1. Keep it to yourself.",
+    thGiver:"Giver", thTo:"Gives to", thWish:"Their wish list", copyPairs:"Copy pair list", pairsCopied:"Pair list copied", pairsTitle:"🎄 Christmas gift swap pairs (host only, keep private)", wantLbl:"Wish list: ",
     redraw:"Redraw", redrawQ:"After a redraw the old links no longer count, and you'll need to send everyone their new link. Go ahead?",
-    badLink:"This link won't open", badLinkP:"It may not have been copied in full. Ask the host for a new one.",
-    prog:["Spin colour","Spin person","Buy gifts"], progAria:"Your progress",
-    yourLink:c=>"Your private link · code "+c, introH:n=>"Hi "+n+", spin the two wheels", introP:"First spin your colour, then spin who you're giving to. This link is only for you, so don't forward it.",
-    wheelColour:"Colour wheel", wheelName:"Recipient wheel", start:"Start", spin:"Spin!", spinning:"Spinning…", spinColourT:"Spin your colour",
-    yourColourIs:c=>"Your colour is "+c.en, nextName:"Next: who you're giving to", spinNameT:"You're giving a gift to…", seeCard:"See my task card",
-    giveTo:"You're giving to", buy:c=>"Buy "+c.en, buyRule:"1 good gift + 1 bad gift, RM30–50 for both",
-    dtWant:"They'd like", wantEmpty:"Not filled in. Time for some detective work.", dtAvoid:"Please don't give", dtBad:"Bad gift level",
-    mine1:"Your own colour:", mine2:"(you'll receive gifts in this colour)",
-    copyTask:"Copy my task", copiedTask:"Copied. Send it to yourself privately.", doneTip:"Take a screenshot of this card and keep it to yourself.", replay:"Watch the wheels again",
-    taskHead:"🎁 Christmas gift swap: my task (keep it secret)", taskTo:"Give to: ", taskColour:"Colour to buy: ", taskBuy:"Buy: 1 good gift + 1 bad gift, both in this colour",
-    taskBudget:"Budget: RM30–50 for both together (at least RM30)", taskWant:"They'd like: ", taskAvoid:"Please don't give: ", taskBad:"Bad gift level: ", taskMine:c=>"(My own colour: "+c+")",
-    partyH:"How the exchange works", party:["The host picks anyone to start. They give their gift to the person they drew.","Whoever receives a gift gives out the one they prepared next. Keep going until it comes back to the first person.","For each gift, open the bad one first and everyone guesses who gave it. Then open the good one.","If someone can't come on the day, ask them to hand their gift to the host beforehand."]
+    badLink:"This link won't open", badLinkP:"It may not have been copied in full, or it's from the old version. Ask the host for a new one.",
+    prog:["Spin","Buy the gift"], progAria:"Your progress",
+    yourLink:c=>"Your private link · code "+c, introH:n=>"Hi "+n+", spin to see who you're giving to", introP:"The wheel has everyone else's names. This link is only for you, so don't forward it.",
+    spin:"Spin!", spinning:"Spinning…", seeCard:"See their wish list",
+    giveTo:"You're giving to", dtWish:"Their wish list", wishEmpty:"They didn't write one. Time for some detective work.", budget:"Budget: RM30–50",
+    copyTask:"Copy my task", copiedTask:"Copied. Send it to yourself privately.", doneTip:"Take a screenshot of this card and keep it to yourself.", replay:"Watch the wheel again",
+    taskHead:"🎁 Christmas gift swap: my task (keep it secret)", taskTo:"Give to: ", taskWish:"Their wish list: ", taskBudget:"Budget: RM30–50",
+    partyH:"How the exchange works", party:["The host picks anyone to start. They give their gift to the person they drew.","Whoever receives a gift gives out the one they prepared next. Keep going until it comes back to the first person.","If someone can't come on the day, ask them to hand their gift to the host beforehand."]
   }
 };
 function T(k, ...a){ const v = (I18N[LANG] || I18N.zh)[k]; return typeof v === "function" ? v(...a) : v; }
-const cname = c => LANG === "en" ? c.en : c.zh + " " + c.en;
-const cwheel = c => LANG === "en" ? c.en : c.zh;
 
 /* ---------- helpers ---------- */
 function el(tag, props, ...kids){
@@ -297,7 +285,6 @@ function el(tag, props, ...kids){
 }
 const $ = id => document.getElementById(id);
 const str = v => typeof v === "string" ? v : "";
-function chip(c){ return c ? el("span",{class:"chip"}, el("span",{class:"dot",style:"background:"+c.hex}), cname(c)) : el("span",{class:"chip muted"},T("notSet")); }
 function textOn(hex){ const h=hex.slice(1); const L=0.2126*parseInt(h.slice(0,2),16)/255+0.7152*parseInt(h.slice(2,4),16)/255+0.0722*parseInt(h.slice(4,6),16)/255; return L>0.55?"#16201C":"#FFFFFF"; }
 function toast(msg){ const t = el("div",{class:"toast",role:"status"}, msg); document.body.append(t); setTimeout(()=>t.remove(), 2400); }
 async function copy(text, ok){
@@ -329,7 +316,7 @@ function unpackLink(t){
     let s = t.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "=";
     const b = Uint8Array.from(atob(s), c=>c.charCodeAt(0)).map((x,i)=>x ^ SALT[i % SALT.length]);
     const o = JSON.parse(new TextDecoder().decode(b));
-    return o && o.v === 1 && typeof o.n === "string" && typeof o.t === "string" && Array.isArray(o.ns) && Array.isArray(o.cs) ? o : null;
+    return o && o.v === 2 && typeof o.n === "string" && typeof o.t === "string" && Array.isArray(o.ns) ? o : null;
   }catch(e){ return null; }
 }
 
@@ -411,62 +398,37 @@ function personView(){
   dropWheels();
   if(load(doneKey(), false)) return showCard();
   renderProgress(1, T("prog"));
-  const a = wheelEl(P.cs.map(colourById).filter(Boolean).map(c=>({label:cwheel(c), hex:c.hex})), true), b = wheelEl(nameItems(P.ns), true);
+  const {box, wheel} = wheelEl(nameItems(P.ns), false);
+  const res = el("div",{class:"result"});
+  const btn = el("button",{class:"btn primary big"},T("spin"));
   $("main").replaceChildren(el("div",{class:"box"},
     el("p",{class:"eyebrow"},T("yourLink", P.r)),
     el("h2",null,T("introH", P.n)),
     el("p",{class:"muted small"},T("introP")),
-    el("div",{class:"wheels"},
-      el("figure",null, a.box, el("figcaption",null,T("wheelColour"))),
-      el("figure",null, b.box, el("figcaption",null,T("wheelName")))),
-    el("div",{class:"row center"}, el("button",{class:"btn primary big",onclick:spinColour},T("start")))));
+    box, res, el("div",{class:"row center"}, btn)));
+  btn.addEventListener("click", ()=>{
+    pTurn = "name"; btn.disabled = true; btn.textContent = T("spinning");
+    wheel.spinTo(Math.max(0, P.ns.indexOf(P.t)), ()=>{
+      res.textContent = "→ " + P.t;
+      btn.disabled = false; btn.textContent = T("seeCard");
+      btn.onclick = ()=>{ pTurn = null; save(doneKey(), true); celebrate(); showCard(); };
+    });
+  }, {once:true});
 }
-function stage(n, title, items, idx, after){
-  dropWheels(); renderProgress(n, T("prog"));
-  const {box, wheel} = wheelEl(items, false);
-  const res = el("div",{class:"result"});
-  const btn = el("button",{class:"btn primary big"},T("spin"));
-  $("main").replaceChildren(el("div",{class:"box"}, el("p",{class:"eyebrow",style:"text-align:center"}, title), box, res, el("div",{class:"row center"}, btn)));
-  btn.addEventListener("click", ()=>{ btn.disabled = true; btn.textContent = T("spinning"); wheel.spinTo(idx, ()=>after(res, btn)); }, {once:true});
-}
-function spinColour(){
-  pTurn = "colour";
-  const all = P.cs.map(colourById).filter(Boolean), mine = colourById(P.c);
-  stage(1, T("spinColourT"), all.map(c=>({label:cwheel(c), hex:c.hex})), Math.max(0, all.findIndex(c=>c.id===P.c)), (res, btn)=>{
-    res.replaceChildren(el("span",{class:"dot",style:"background:"+(mine?mine.hex:"transparent")}), mine ? T("yourColourIs", mine) : T("notSet"));
-    btn.disabled = false; btn.textContent = T("nextName"); btn.onclick = spinName;
-  });
-}
-function spinName(){
-  pTurn = "name";
-  stage(2, T("spinNameT"), nameItems(P.ns), Math.max(0, P.ns.indexOf(P.t)), (res, btn)=>{
-    res.textContent = "→ " + P.t;
-    btn.disabled = false; btn.textContent = T("seeCard"); btn.onclick = ()=>{ pTurn = null; save(doneKey(), true); celebrate(); showCard(); };
-  });
-}
-const badLabel = b => T("bad")[b] || T("bad")[1];
+const wishOf = () => str(P.w).trim();
 function taskText(){
-  const tc = colourById(P.tc), mc = colourById(P.c);
-  return [T("taskHead"), T("taskTo")+P.t, T("taskColour")+(tc ? cname(tc) : T("notSet")), T("taskBuy"), T("taskBudget"),
-    T("taskWant")+(str(P.w).trim()||T("notWritten")), T("taskAvoid")+(str(P.a).trim()||T("notWritten")), T("taskBad")+badLabel(P.b),
-    T("taskMine", mc ? cname(mc) : T("notSet"))].join("\n");
+  return [T("taskHead"), T("taskTo")+P.t, T("taskWish")+(wishOf()||T("notWritten")), T("taskBudget")].join("\n");
 }
 function showCard(){
-  dropWheels(); renderProgress(3, T("prog"));
-  const tc = colourById(P.tc), mc = colourById(P.c);
+  dropWheels(); renderProgress(2, T("prog"));
   const bow = el("span",{class:"bow","aria-hidden":"true"});
   bow.innerHTML = '<svg viewBox="0 0 44 28" width="44" height="28"><path d="M22 14 C14 2 2 2 4 12 C6 20 16 18 22 14Z" fill="#B4232F"/><path d="M22 14 C30 2 42 2 40 12 C38 20 28 18 22 14Z" fill="#B4232F"/><path d="M22 14 L15 27 L19 27 L22 20 L25 27 L29 27Z" fill="#8E1A24"/><circle cx="22" cy="14" r="4" fill="#D9A93F"/></svg>';
   const card = el("div",{class:"tag"}, bow,
-    el("span",{class:"stringband",style:"background:"+(tc?tc.hex:"var(--line)")}),
+    el("span",{class:"stringband",style:"background:var(--accent)"}),
     el("p",{class:"eyebrow"},T("giveTo")),
     el("div",{class:"to"}, P.t),
-    el("div",{class:"buy"}, el("span",{class:"dot",style:"background:"+(tc?tc.hex:"transparent")}),
-      el("div",null, el("b",null, tc ? T("buy", tc) : T("notSet")), el("p",{class:"small muted"},T("buyRule")))),
-    el("dl",null,
-      el("dt",null,T("dtWant")), el("dd",null, str(P.w).trim() || T("wantEmpty")),
-      el("dt",null,T("dtAvoid")), el("dd",null, str(P.a).trim() || T("notWritten")),
-      el("dt",null,T("dtBad")), el("dd",null, badLabel(P.b))),
-    el("div",{class:"mine"}, T("mine1"), chip(mc), T("mine2")));
+    el("div",{class:"wishbox"}, el("p",{class:"eyebrow"},T("dtWish")), el("p",{class:"wishtext"+(wishOf()?"":" muted")}, wishOf() || T("wishEmpty"))),
+    el("p",{class:"small muted"},T("budget")));
   $("main").replaceChildren(
     el("div",{class:"stack"}, card,
       el("div",{class:"row center"},
@@ -485,30 +447,30 @@ function badLinkView(){
    ===================================================================== */
 const HOST_KEY = "xmas-swap-host";
 let H = load(HOST_KEY, null);
-if(!H || !Array.isArray(H.people)) H = {people:[{name:"",want:"",avoid:"",bad:1},{name:"",want:"",avoid:"",bad:1},{name:"",want:"",avoid:"",bad:1}], colours:DEFAULT_ON.slice(), info:{d:"",p:"",x:""}, draw:null};
+if(!H || !Array.isArray(H.people)) H = {people:[{name:"",want:""},{name:"",want:""},{name:"",want:""}], info:{d:"",p:"",x:""}, draw:null};
+H.people = H.people.map(p=>({name:str(p.name), want:str(p.want)}));
+if(!H.info) H.info = {d:"",p:"",x:""};
+if(H.draw && !(H.draw.links||[]).every(l=>unpackLink(str(l.url).split("#p=")[1] || ""))) H.draw = null;   /* a draw from the old colour version */
 const saveH = () => save(HOST_KEY, H);
-const sig = () => JSON.stringify([H.people.map(p=>[p.name.trim(),p.want.trim(),p.avoid.trim(),p.bad]), H.colours, H.info]);
-const enabled = () => COLOURS.filter(c=>H.colours.includes(c.id));
+const sig = () => JSON.stringify([H.people.map(p=>[p.name.trim(),p.want.trim()]), H.info]);
 function problems(){
   const names = H.people.map(p=>p.name.trim()), n = names.length, out = [];
   if(n < 3) out.push(T("pMin"));
   if(names.some(x=>!x)) out.push(T("pBlank"));
   const seen = new Set(), dup = new Set(); names.filter(Boolean).forEach(x=>{ const k = x.toLowerCase(); if(seen.has(k)) dup.add(x); seen.add(k); });
   if(dup.size) out.push(T("pDup", [...dup].join(", ")));
-  if(enabled().length < n) out.push(T("pColours", enabled().length, n));
   return out;
 }
 function draw(){
-  const people = H.people.map(p=>({name:p.name.trim(), want:p.want.trim(), avoid:p.avoid.trim(), bad:p.bad}));
-  const n = people.length, order = shuffle(people.map((_,i)=>i)), pool = shuffle(enabled().map(c=>c.id));
-  const colour = {}; order.forEach((idx,k)=>{ colour[idx] = pool[k]; });           /* = each person drawing at random from the colours nobody has yet */
+  const people = H.people.map(p=>({name:p.name.trim(), want:p.want.trim()}));
+  const n = people.length, order = shuffle(people.map((_,i)=>i));
   const code = Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
-  const cs = enabled().map(c=>c.id), e = {d:H.info.d.trim(), p:H.info.p.trim(), x:H.info.x.trim()};
+  const e = {d:H.info.d.trim(), p:H.info.p.trim(), x:H.info.x.trim()};
   const base = location.origin + location.pathname;
   const links = order.map((gi,k)=>{                                                 /* one big loop: nobody gets themselves, nobody swaps */
-    const g = people[gi], ri = order[(k+1)%n], r = people[ri];
+    const g = people[gi], r = people[order[(k+1)%n]];
     const ns = people.filter((_,i)=>i!==gi).map(p=>p.name).sort((a,b)=>a.localeCompare(b));
-    return {name:g.name, url: base + "#p=" + packLink({v:1, r:code, n:g.name, c:colour[gi], t:r.name, tc:colour[ri], w:r.want, a:r.avoid, b:r.bad, ns, cs, e})};
+    return {name:g.name, url: base + "#p=" + packLink({v:2, r:code, n:g.name, t:r.name, w:r.want, ns, e})};
   }).sort((a,b)=>a.name.localeCompare(b.name));
   H.draw = {code, links, sig:sig(), at:Date.now()}; saveH();
   toast(T("drawOk")); hostView();
@@ -516,17 +478,41 @@ function draw(){
 }
 function personRow(p, i){
   const name = el("input",{value:p.name, placeholder:T("phName"), maxlength:"30", autocomplete:"off", "aria-label":T("phName")+" "+(i+1), oninput:e=>{ p.name = e.target.value; saveH(); refreshDrawBox(); }});
-  const want = el("input",{value:p.want, placeholder:T("phWant"), maxlength:"200", autocomplete:"off", "aria-label":T("phWant"), oninput:e=>{ p.want = e.target.value; saveH(); refreshDrawBox(); }});
-  const avoid = el("input",{value:p.avoid, placeholder:T("phAvoid"), maxlength:"150", autocomplete:"off", "aria-label":T("phAvoid"), oninput:e=>{ p.avoid = e.target.value; saveH(); refreshDrawBox(); }});
-  const seg = el("div",{class:"seg",role:"group","aria-label":T("lBad")}, T("badShort").map((b,j)=>el("button",{type:"button","aria-pressed":String(p.bad===j),onclick:()=>{ p.bad = j; saveH(); seg.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",String(k===j))); refreshDrawBox(); }}, b)));
+  const want = el("textarea",{value:p.want, rows:"2", placeholder:T("phWant"), maxlength:"300", "aria-label":T("phWant")+" "+(i+1), oninput:e=>{ p.want = e.target.value; saveH(); refreshDrawBox(); }});
   return el("div",{class:"hostrow field"},
     el("div",{class:"top"}, el("span",{class:"num"}, String(i+1)), name,
       H.people.length > 1 ? el("button",{class:"btn ghost danger",type:"button",onclick:()=>{ H.people.splice(i,1); saveH(); hostView(); }}, T("remove")) : null),
-    want, avoid, seg);
+    want);
+}
+/* every pair from the links already made, in giving order (one loop back to the start) */
+function pairsInOrder(){
+  const ps = H.draw.links.map(l=>unpackLink(l.url.split("#p=")[1] || "")).filter(Boolean);
+  const by = new Map(ps.map(p=>[p.n, p])), out = [];
+  let cur = ps[0];
+  while(cur && out.length < ps.length && !out.includes(cur)){ out.push(cur); cur = by.get(cur.t); }
+  ps.forEach(p=>{ if(!out.includes(p)) out.push(p); });
+  return out;
+}
+function pairsBox(){
+  const rows = pairsInOrder();
+  const text = () => [T("pairsTitle")].concat(rows.map((p,i)=>(i+1)+". "+p.n+" → "+p.t+" · "+T("wantLbl")+(str(p.w).trim() || T("notWritten")))).join("\n");
+  return el("details",{class:"stack"},
+    el("summary",null,T("pairsH")),
+    el("p",{class:"small muted"},T("pairsP")),
+    el("table",{class:"pairs"},
+      el("thead",null, el("tr",null, el("th",null,"#"), el("th",null,T("thGiver")), el("th",null,T("thTo")), el("th",null,T("thWish")))),
+      el("tbody",null, rows.map((p,i)=>el("tr",null,
+        el("td",{class:"n"}, String(i+1)),
+        el("td",null, el("b",null,p.n)),
+        el("td",null, el("b",null,p.t)),
+        el("td",{class:"wish"}, str(p.w).trim() || T("notWritten")))))),
+    el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>copy(text(), T("pairsCopied"))}, T("copyPairs"))));
 }
 function drawBox(){
-  const probs = problems(), n = H.people.length, kids = [el("h3",null,T("s4"))];
+  const probs = problems(), n = H.people.length, kids = [el("h3",null,T("s3"))];
   if(probs.length) kids.push(el("div",{class:"notice warn"}, probs.map(t=>el("p",null,t))));
+  const noWish = H.people.filter(p=>p.name.trim() && !p.want.trim()).map(p=>p.name.trim());
+  if(noWish.length) kids.push(el("div",{class:"notice"}, el("p",{class:"small"}, T("pNoWish", noWish.join(", ")))));
   if(!H.draw){
     kids.push(el("div",{class:"row"}, el("button",{class:"btn primary big",disabled:probs.length>0,onclick:draw}, T("drawBtn", n))));
   } else {
@@ -538,6 +524,7 @@ function drawBox(){
         el("span",{class:"row"},
           el("button",{class:"btn",type:"button",onclick:()=>copy(l.url, T("linkCopied", l.name))}, T("copyLink")),
           el("a",{class:"btn wa",href:"https://wa.me/?text="+encodeURIComponent(T("waMsg", l.name, l.url)),target:"_blank",rel:"noopener"}, T("wa"))))))));
+    kids.push(pairsBox());
     kids.push(el("div",{class:"row"}, confirmBtn(T("redraw"), T("redrawQ"), ()=>{ if(problems().length){ hostView(); return; } draw(); })));
   }
   return el("div",{class:"box",id:"drawbox"}, ...kids);
@@ -546,7 +533,6 @@ function refreshDrawBox(){ const d = $("drawbox"); if(d) d.replaceWith(drawBox()
 function hostView(){
   renderProgress(0); renderEvent(null);
   const info = (k, ph) => el("input",{value:H.info[k], placeholder:ph, maxlength:k==="x"?"200":"80", autocomplete:"off", oninput:e=>{ H.info[k] = e.target.value; saveH(); refreshDrawBox(); }});
-  const on = new Set(H.colours);
   $("main").replaceChildren(
     el("p",{class:"visitor"}, T("visitor")),
     el("div",{class:"box"}, el("p",{class:"eyebrow"},T("hostEyebrow")), el("h2",null,T("hostH")), el("p",{class:"small muted"},T("hostP"))),
@@ -554,12 +540,8 @@ function hostView(){
       el("div",{class:"row",style:"justify-content:space-between"}, el("h3",null,T("s1")), el("span",{class:"count"}, T("people", H.people.length))),
       el("p",{class:"small muted"},T("s1p")),
       el("div",{class:"stack"}, H.people.map(personRow)),
-      el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>{ H.people.push({name:"",want:"",avoid:"",bad:1}); saveH(); hostView(); const ins = document.querySelectorAll(".hostrow .top input"); ins[ins.length-1].focus(); }}, T("addPerson")))),
-    el("div",{class:"box"}, el("h3",null,T("s2")), el("p",{class:"small muted"},T("s2p", H.people.length)),
-      el("div",{class:"swatches"}, COLOURS.map(c=>el("button",{class:"swatch",type:"button","aria-pressed":String(on.has(c.id)),onclick:()=>{
-        H.colours = on.has(c.id) ? H.colours.filter(x=>x!==c.id) : COLOURS.map(x=>x.id).filter(x=>x===c.id || H.colours.includes(x)); saveH(); hostView(); }},
-        el("span",{class:"fill",style:"background-color:"+c.hex}), el("span",{class:"lbl"}, cwheel(c)))))),
-    el("div",{class:"box"}, el("h3",null,T("s3")), el("p",{class:"small muted"},T("s3p")),
+      el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>{ H.people.push({name:"",want:""}); saveH(); hostView(); const ins = document.querySelectorAll(".hostrow .top input"); ins[ins.length-1].focus(); }}, T("addPerson")))),
+    el("div",{class:"box"}, el("h3",null,T("s2")), el("p",{class:"small muted"},T("s2p")),
       el("div",{class:"field"}, el("label",null,T("evDate")), info("d", T("phDate"))),
       el("div",{class:"field"}, el("label",null,T("evPlace")), info("p", T("phPlace"))),
       el("div",{class:"field"}, el("label",null,T("evNote")), info("x", T("phNote")))),
