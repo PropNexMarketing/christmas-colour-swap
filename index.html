@@ -2,177 +2,143 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>圣诞交换礼物 · Christmas Gift Swap</title>
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣诞交换礼物</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one phone-width column on a winter-night ground — fairy lights and title, then cream gift-card panels: my sign-up / my two wheels / my gift tag, the roster, the host desk (owner only).
-   Deliberately one look in every theme: a night-green ground with cream cards, cranberry and gold. */
+/* VOICE: warm office party, playful but clear; one job per screen.
+   IDEA: a gift tag hanging off a Christmas tree on a winter night.
+   PICTURE: the name wheel, then the gift tag with the wish list.
+   COLOUR and TYPE: night green ground, cream cards, cranberry and gold; Fraunces + Inter. Same look in every theme.
+   LAYOUT: one phone-width column: lights and title, my part, then the host desk (owner only). */
 :root{
   --night:#0E2A1F; --night-2:#18402F; --snow:#F7F1E3; --frost:#B9CBBF;
   --paper:#FBF5E8; --card:#FFFDF7; --soft:#F3EAD6; --line:#E5D9BF;
-  --ink:#1F2A23; --muted:#6A6A57; --accent:#B4232F; --accent-ink:#FFFFFF;
-  --pine:#1C5C4A; --gold:#D9A93F; --gold-ink:#8A6414; --warn:#B4232F;
-  --display:"Fraunces","Songti SC","Noto Serif SC","STSong",Georgia,serif;
+  --ink:#1F2A23; --muted:#66665A; --accent:#B4232F; --pine:#1C5C4A; --gold:#D9A93F; --gold-ink:#8A6414;
+  --display:"Fraunces","Songti SC","Noto Serif SC",Georgia,serif;
   --body:"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  --r:16px; color-scheme:light;
+  color-scheme:light;
 }
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{background:var(--night);color:var(--snow)}
-body{font-family:var(--body);font-size:15px;line-height:1.55;
+body{margin:0;font:16px/1.55 var(--body);overflow-x:clip;
   background:radial-gradient(120% 60% at 50% -10%, var(--night-2) 0%, var(--night) 60%) fixed, var(--night);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 56px}
+  padding:8px max(16px,env(safe-area-inset-left,0px)) 56px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:-.01em;color:var(--snow)}
-h2{font-weight:800}
-.box,.tag,.rule,.notice,.btn{color:var(--ink)}
-.field textarea::placeholder,.field input::placeholder{color:#9A957F}
-/* fairy lights */
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(34px,9vw,50px);font-weight:800;color:var(--snow)}
+h2{font-size:22px;font-weight:700} h3{font-size:17px;font-weight:700}
+p{margin:0}
 .lights{position:relative;height:46px;margin-inline:-6px}
 .lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lights .wire{fill:none;stroke:#2F5A45;stroke-width:2}
 .bulb{animation:twinkle 2.4s ease-in-out infinite}
 .bulb:nth-of-type(3n){animation-delay:.8s}.bulb:nth-of-type(3n+1){animation-delay:1.6s}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
-.merry{font-family:var(--display);font-style:italic;font-weight:500;font-size:20px;color:var(--gold);letter-spacing:.01em}
+.merry{font-family:var(--display);font-style:italic;font-weight:500;font-size:20px;color:var(--gold)}
 .subtitle{color:var(--frost);font-size:14px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid rgba(217,169,63,.6);border-radius:999px;overflow:hidden;flex:none}
-.lang button{border:0;background:transparent;color:var(--frost);font-size:13px;font-weight:600;padding:6px 12px;min-height:32px}
+.lang button{border:0;background:transparent;color:var(--frost);font-size:13px;font-weight:600;padding:6px 12px;min-height:36px}
 .lang button[aria-pressed="true"]{background:var(--gold);color:#1A1405}
-.box{box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.fineprint{text-align:center;color:var(--frost);font-size:12px;font-family:var(--display);font-style:italic}
-h2{font-size:22px;font-weight:700}
-h3{font-size:16px;font-weight:700}
-p{margin:0}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 header{display:flex;flex-direction:column;gap:14px}
-.stripes{height:10px;border-radius:5px;background:linear-gradient(90deg,#D7263D 0 9%,#F28C28 0 18%,#F6C90E 0 27%,#2E9E5B 0 36%,#2F6BD8 0 45%,#7B4FC9 0 54%,#F48FB1 0 63%,#8B5A3C 0 72%,#1E1E1E 0 81%,#D4AF37 0 90%,#C0C4CC 0)}
 .rules{display:flex;flex-wrap:wrap;gap:8px}
-.rule{display:flex;align-items:baseline;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.rule{display:flex;align-items:baseline;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .rule b{font-family:var(--display);font-size:16px}
-.rule span{color:var(--muted);font-size:12px}
+.rule span{color:var(--muted);font-size:13px}
+.box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.host{border:2px dashed var(--gold)}
+.stack{display:flex;flex-direction:column;gap:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .center{justify-content:center}
-.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:14px}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+.muted{color:var(--muted)} .small{font-size:14px}
+.eyebrow{font-size:13px;color:var(--muted);font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:600;min-height:44px}
 .btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.big{font-size:17px;padding:12px 22px;border-radius:12px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.big{font-size:17px;padding:12px 24px;border-radius:12px}
 .btn.ghost{background:none}
-.btn.danger{color:var(--warn)}
+.btn.danger{color:var(--accent)}
+.btn.small{min-height:36px;padding:5px 12px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.notice{background:var(--soft);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:4px}
-.notice.warn{color:var(--warn)}
-.confirmbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:8px 12px}
+.onnight{color:var(--snow);border-color:rgba(255,255,255,.3);background:none}
+textarea,input{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;width:100%;font-size:16px;resize:vertical}
+label{font-size:13px;color:var(--muted);font-weight:600}
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
-.field textarea,.field input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px;resize:vertical;min-width:0;width:100%;box-sizing:border-box}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--paper);padding:7px 4px;font-size:13px;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-details summary{cursor:pointer;font-weight:600;color:var(--muted)}
-details[open] summary{margin-bottom:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
-.dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--line)}
-.swatches{display:flex;flex-wrap:wrap;gap:8px}
-.swatch{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);width:76px;text-align:left;padding:0}
-.swatch .fill{height:30px}
-.swatch .lbl{padding:4px 8px;font-size:12px}
-.swatch[aria-pressed="false"]{opacity:.4}
-.swatch[aria-pressed="false"] .fill{background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.25) 6px 8px)}
-.wheels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wheels figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center}
-.wheels figcaption{font-size:12px;color:var(--muted);font-weight:600}
-.wheelbox{position:relative;width:min(400px,100%);margin:0 auto;aspect-ratio:1;max-width:100%}
-.wheelbox.mini{width:100%}
+.notice{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.notice.warn{color:var(--accent)}
+.notice.ok{color:var(--pine);font-weight:600}
+.confirmbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:8px 12px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.names button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:600;padding:8px;overflow-wrap:anywhere}
+.names button:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
+.names button:disabled{opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.wheelbox{position:relative;width:min(380px,100%);margin:0 auto;aspect-ratio:1}
 .wheelbox canvas{width:100%;height:100%;display:block}
-.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--ink);z-index:2}
-.mini .pointer{border-left-width:9px;border-right-width:9px;border-top-width:16px;top:-4px}
-.result{font-family:var(--display);font-size:22px;font-weight:700;min-height:1.4em;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
-.result .dot{width:28px;height:28px}
-.steps{display:flex;gap:6px;justify-content:center}
-.steps span{width:28px;height:5px;border-radius:3px;background:var(--line)}
-.steps span.on{background:var(--accent)}
-.tag{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px 22px 22px 6px;padding:24px 20px 20px 44px;display:flex;flex-direction:column;gap:14px}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--accent);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.result{font-family:var(--display);font-size:24px;font-weight:700;min-height:1.4em;text-align:center}
+.tag{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px 22px 22px 6px;padding:24px 20px 20px 44px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
 .tag::before{content:"";position:absolute;left:15px;top:27px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
-.tag .stringband{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:6px 0 0 6px}
-.tag .to{font-family:var(--display);font-size:36px;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
-.tag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
-.tag dt{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
-.tag dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.buy{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--soft)}
-.buy .dot{width:38px;height:38px}
-.mine{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
-.roster{display:flex;flex-direction:column}
-.roster div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.roster div:first-child{border-top:0}
-.roster b{overflow-wrap:anywhere}
-.st{font-size:12px;color:var(--muted)}
-.st.ok{color:var(--pine);font-weight:600}
-.count{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700}
-.host{border:2px dashed var(--gold)}
-.pointer{border-top-color:var(--accent)!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.tag{box-shadow:0 14px 34px rgba(0,0,0,.3)}
-.tag .bow{position:absolute;right:18px;top:-14px;width:44px;height:28px}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
-ol.howto{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.prog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.prog li{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:12px;color:var(--frost);line-height:1.25}
-.prog li::before{content:"";position:absolute;top:14px;right:50%;width:100%;height:2px;background:rgba(255,255,255,.22)}
-.prog li:first-child::before{display:none}
-.prog .n{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.35);background:var(--night)}
-.prog li.done .n{border-color:var(--gold);color:var(--gold)}
-.prog li.done::before,.prog li.now::before{background:var(--gold)}
-.prog li.now .n{background:var(--gold);border-color:var(--gold);color:#1A1405;box-shadow:0 0 0 4px rgba(217,169,63,.25)}
-.prog li.now{color:#fff;font-weight:700}
-.event dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
-.event dt{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
-.event dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.tip{font-size:13px;text-align:center;color:var(--frost)}
-.lock{font-size:13px;text-align:center;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;font-size:14px}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-.hostrow{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-.hostrow .top{display:flex;gap:8px;align-items:center}
-.hostrow .top input{flex:1}
-.hostrow .num{font-family:var(--display);font-weight:800;color:var(--gold-ink);min-width:1.4em}
-.linkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-.linkrow:first-child{border-top:0}
-.linkrow b{overflow-wrap:anywhere}
-a.btn{text-decoration:none;display:inline-block}
-.btn.wa{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
-.code{font-family:var(--display);font-weight:800;letter-spacing:.08em}
-.pairs{width:100%;border-collapse:collapse;font-size:14px}
-.pairs th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
-.pairs td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-.pairs td.n{color:var(--muted);font-variant-numeric:tabular-nums}
-.pairs td.wish{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.tag .band{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:6px 0 0 6px;background:var(--accent)}
+.tag .bow{position:absolute;right:18px;top:-14px}
+.tag .to{font-family:var(--display);font-size:38px;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
 .wishbox{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.wishtext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-.visitor{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;color:var(--frost);font-size:13px}
+.wishtext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:5px;transition:width .4s}
+.bigcount{font-family:var(--display);font-size:22px;font-weight:800}
+.dim canvas{filter:grayscale(.5) opacity(.5)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn.wa{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
+.tip{font-size:14px;text-align:center;color:var(--frost)}
+ol.howto{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.event dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.event dt{color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
+.event dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.wish{color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.st{font-size:13px;color:var(--muted)} .st.ok{color:var(--pine);font-weight:600} .st.no{color:var(--accent)}
+.count{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px}
+details[open] summary{margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;font-size:14px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.fineprint{text-align:center;color:var(--frost);font-size:13px;font-family:var(--display);font-style:italic}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.step{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--frost);font-size:13px;font-weight:600;line-height:1.2}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:var(--snow);font-size:12px}
+.step.now{background:var(--card);border-color:var(--gold);color:var(--ink)}
+.step.now .n{background:var(--accent);color:#fff}
+.step.done{color:var(--snow)} .step.done .n{background:var(--pine);color:#fff}
+.step.lock{opacity:.7}
+.stepnum{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.whoami{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--frost);font-size:14px;padding-inline:4px}
+.whoami b{color:var(--snow)}
+.whoami .btn{color:var(--frost);min-height:32px}
+.lockbox{background:rgba(255,253,247,.08);color:var(--snow);border:1px dashed rgba(217,169,63,.6);box-shadow:none;text-align:center;align-items:center}
+.lockbox .muted{color:var(--frost)}
+.lockbox .meter{width:100%;background:rgba(255,255,255,.12)}
+.lockicon{font-size:34px;line-height:1}
+@media (max-width:420px){.step{flex-direction:column;text-align:center;gap:4px;padding:8px 4px}}
+.hostbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;color:var(--snow);font-size:14px;font-weight:600;background:rgba(217,169,63,.08)}
+.hostbar.guest{background:var(--gold);color:#1A1405;border-style:solid}
+@media (max-width:600px){.stackt thead{display:none}.stackt tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stackt td{border:0;padding:2px 0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
-    <div class="lights" aria-hidden="true">
-      <svg viewBox="0 0 600 46" preserveAspectRatio="none">
-        <path class="wire" d="M0 6 Q75 30 150 8 T300 8 T450 8 T600 6"/>
-        <g id="bulbs"></g>
-      </svg>
-    </div>
+    <div class="lights" aria-hidden="true"><svg viewBox="0 0 600 46" preserveAspectRatio="none"><path class="wire" d="M0 6 Q75 30 150 8 T300 8 T450 8 T600 6"/></svg></div>
     <div>
       <div class="topline">
         <p class="merry">Merry Christmas</p>
@@ -182,91 +148,111 @@ a.btn{text-decoration:none;display:inline-block}
         </div>
       </div>
       <h1 id="t-title">圣诞交换礼物</h1>
-      <p class="subtitle" id="t-sub"></p>
+      <p class="subtitle" id="t-sub">Department Christmas Party · Gift Swap</p>
     </div>
     <div class="rules" id="rules"></div>
   </header>
-  <section id="event" class="stack"></section>
-  <section id="progress"></section>
-  <main id="main" class="stack" aria-live="polite"></main>
-  <p class="fineprint" id="t-fine">Ho ho ho</p>
+  <section id="event"></section>
+  <div id="hostbar"></div>
+  <main id="me" class="stack" aria-live="polite"><div class="box"><p class="muted">正在载入… Loading…</p></div></main>
+  <section id="host" class="stack"></section>
+  <p class="fineprint" id="t-fine">Ho ho ho · 圣诞快乐</p>
 </div>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
-
 <script>
-(function(){
+{
 "use strict";
-const NAME_TONES = ["#1C5C4A","#EFE8D6","#A8322D"];
-
-/* ---------- language ---------- */
-const LANG_KEY = "xmas-swap-lang";
-let LANG = "zh";
-try{ const v = localStorage.getItem(LANG_KEY); if(v === "en" || v === "zh") LANG = v; }catch(e){}
+/* ---------- words ---------- */
 const I18N = {
   zh: {
-    title:"圣诞交换礼物", subtitle:"Department Christmas Party · Gift Swap",
-    rule1b:"抽 1 个人", rule1s:"转盘决定你送谁", rule2b:"看心愿单", rule2s:"照 TA 的心愿单买礼物", rule3s:"礼物预算",
-    fine:"Ho ho ho · 圣诞快乐", copied:"已复制", copyFail:"复制不了，请手动选取文字", yes:"确定", cancel:"取消", wheelAria:"转盘", notWritten:"没写",
+    title:"圣诞交换礼物", sub:"Department Christmas Party · Gift Swap", fine:"Ho ho ho · 圣诞快乐",
+    r1b:"抽 1 个人", r1s:"转盘决定你送谁", r2b:"看心愿单", r2s:"照 TA 的心愿单买礼物", r3s:"礼物预算",
+    loading:"正在载入…", slow:"资料还没连上，请检查网络，或晚点再打开。", noApi:"主持人还在设置这个页面，晚点再打开。", closed:"抽签已经开始，心愿单不能再改了。", notAdmin:"这条后台链接不对，请用正确的后台链接打开。", copyAdmin:"复制我的后台链接", 
+    noWrite:"你现在只能看，不能填写。请主持人把分享权限改成 Contributor。", errSave:"保存不了，请再试一次。",
+    yes:"确定", cancel:"取消", copied:"已复制", copyFail:"复制不了，请手动选取文字", notWritten:"没写",
     evDate:"交换日", evPlace:"地点", evNote:"备注",
-    /* host */
-    visitor:"收到私人链接的同事：请打开主持人私下发给你的那条链接，不是这个页面。",
-    hostEyebrow:"主持人页面", hostH:"3 步搞定抽签", hostP:"资料只存在这部手机/电脑里。抽完签后，每个人会得到一条私人链接，你用 WhatsApp 私下发给本人，他们打开就能自己转转盘。",
-    s1:"① 名单 + 心愿单", s1p:"每人一格：名字，加上 TA 想要的东西（可以写几样）。心愿单可以先在群里收集，再贴进来。你自己也要加进名单。",
-    people:n=>n+" 人", phName:"名字", phWant:"心愿单：想要的东西，可以写几样", addPerson:"＋ 加一个人", remove:"移除",
-    s2:"② 活动资料", s2p:"会显示在每个人的私人页面上方。", phDate:"例：12月19日（五）午餐时间", phPlace:"例：办公室会议室", phNote:"例：不要送吃的",
-    s3:"③ 抽签 + 发链接",
-    pMin:"至少要 3 个人。", pBlank:"有人的名字是空的。", pDup:n=>"名字重复了："+n+"。加个姓或缩写分开。",
-    pNoWish:n=>"还没写心愿单："+n+"。可以照样抽，但抽到 TA 的人就要自己猜了。",
-    drawBtn:n=>"抽签，生成 "+n+" 条私人链接", drawOk:"抽好了！把每条链接私下发给本人。",
-    linksH:code=>"私人链接（抽签编号 "+code+"）", linksP:"每条链接只属于名字上的那个人。用 WhatsApp 私下发给本人。别自己点开别人的链接，不然你会看到他的结果。",
-    copyLink:"复制链接", wa:"WhatsApp 发送", linkCopied:n=>"已复制 "+n+" 的链接",
-    waMsg:(n,u)=>"🎄 圣诞交换礼物抽签\n"+n+"，这是你的私人链接（别转发给别人）：\n"+u,
-    stale:"名单或资料在抽签后改过了，链接里还是旧的。要更新就按「重新抽签」。",
-    pairsH:"查看全部配对（只给主持人看）", pairsP:"按送礼顺序排好：交换日从第 1 个人开始，他送给第 2 个，接着第 2 个送给第 3 个……最后一个送回第 1 个。别给别人看。",
-    thGiver:"送礼人", thTo:"送给", thWish:"TA 的心愿单", copyPairs:"复制配对表", pairsCopied:"已复制配对表", pairsTitle:"🎄 圣诞交换礼物配对（主持人用，别外传）", wantLbl:"心愿单：",
-    redraw:"重新抽签", redrawQ:"重新抽签后，旧链接的结果就不算了，要把新链接重新发给每个人。确定？",
-    /* person */
-    badLink:"这个链接打不开", badLinkP:"链接可能复制不完整，或是旧版本的链接。请向主持人要一条新的。",
-    prog:["转出对象","买礼物"], progAria:"你的进度",
-    yourLink:c=>"你的私人链接 · 编号 "+c, introH:n=>"嗨 "+n+"，转一下看你要送谁", introP:"转盘上是其他同事的名字。这个链接只属于你，别转发给别人。",
-    spin:"转！", spinning:"转转转……", seeCard:"看 TA 的心愿单",
+    notReady:"主持人还在准备名单，晚点再打开这个链接。",
+    stepsLbl:"步骤", st1:"输入名字", st2:"写心愿单", st3:"转转盘", st1n:"第 1 步", st2n:"第 2 步", st3n:"第 3 步",
+    youAre:"你是 ", lockH:"第 3 步：转盘", allIn:"大家都填好了！等主持人开始抽签，转盘就会在这里出现。",
+    waitH:"✓ 你的心愿单交了", freeMine:"你选了：你们自由发挥，我都可以接受 🎁", yourWish:"你写的", editWish:"修改心愿单", emptyWish:"先写点东西，或按「自由发挥」",
+    waitP:"等大家都填完，主持人开始抽签后，再打开这条链接就能转转盘。抽签前可以随时回来修改。",
+    pickH:"你是谁？", pickP:"输入你的名字，照主持人名单上的写法就好，大小写没关系。", phName:"你的名字", findBtn:"下一步", notFound:"名单里找不到这个名字。检查一下拼写再试，或问主持人名单上是怎么写的。", takenBy:"这个名字已经有人用了。如果是你本人，请找主持人帮你放开。", pickQ:n=>"确定你是 "+n+"？",
+    wishH:n=>"嗨 "+n+"，写下你的心愿单", wishP:"写几样你想要的东西。抽到你的人会照着买，预算 RM30–50。",
+    phWish:"例：保温杯、香薰蜡烛、好看的笔记本", saveWish:"保存心愿单", savedWish:"已保存心愿单",
+    wishDone:"保存好了。等大家都填完，主持人就会抽签，到时再打开这条链接转转盘。抽签前可以随时回来改。",
+    wishTodo:"还没保存心愿单。", freeBtn:"不想写？你们自由发挥，我都可以接受", freeNote:"你选了「自由发挥，我都可以接受」。想改的话，直接写心愿单再保存就好。", savedFree:"好的，大家自由发挥",
+    freeShow:"TA 说：你们自由发挥，我都可以接受 🎁", stFree:"✓ 自由发挥", freeShort:"自由发挥", filled:(a,b)=>"已经有 "+a+" / "+b+" 人填好了", lockedWheel:"🔒 转盘会在大家填完之后开放", wrongName:"不是你？换一个名字", wrongQ:"放开这个名字，重新选？",
+    notIn:"抽签已经开始了，但你没在名单里。请找主持人。", noResult:"这次抽签没有你的结果。请找主持人。",
+    spinH:n=>"嗨 "+n+"，转一下看你要送谁", spinP:"转盘上是其他同事的名字。结果只有你看得到。", spin:"转！", spinning:"转转转……", seeCard:"看 TA 的心愿单",
     giveTo:"你要送给", dtWish:"TA 的心愿单", wishEmpty:"TA 没写心愿单，靠你的观察力了", budget:"预算：RM30–50",
     copyTask:"复制我的任务", copiedTask:"已复制，私下发给自己", doneTip:"建议截图保存这张卡，别给别人看。", replay:"再看一次转盘",
     taskHead:"🎁 圣诞交换礼物：我的任务（别给别人看）", taskTo:"送给：", taskWish:"TA 的心愿单：", taskBudget:"预算：RM30–50",
-    partyH:"交换日怎么玩", party:["主持人随便点一个人先开始，他把礼物送给自己抽到的人。","收到礼物的人，接着送出他准备的那份。一直接力，最后会回到第一个人。","有人当天不能来，请他提前把礼物交给主持人代送。"]
+    partyH:"交换日怎么玩", party:["主持人随便点一个人先开始，他把礼物送给自己抽到的人。","收到礼物的人，接着送出他准备的那份。一直接力，最后会回到第一个人。","有人当天不能来，请他提前把礼物交给主持人代送。"],
+    /* host */
+    hbHost:"🔑 这是主持人后台，只有用后台链接打开才看得到", hbPreview:"👀 看同事看到的画面", hbGuest:"👀 这就是同事看到的画面", hbBack:"回到后台",
+    hostH:"主持人后台", hostP:"这是你的后台链接，只有你有，别发给别人（建议先收藏）。同事用的是下面 ③ 那条链接，他们只会看到三步：输入名字、写心愿单、转转盘。你自己也参加的话，在上面输入你的名字。",
+    useLink:"请打开主持人私下发给你的专属链接。", needLinks:"想给每个人一条专属链接（可选）？", makeLinks:"生成专属链接", linksMade:"专属链接已生成", fallbackH:"专属链接打不开？", fallbackP:"在下面输入你的名字也可以。",
+    badToken:"这条链接用不了，可能名单改过了。请向主持人要一条新的。",
+    isYouH:n=>"你是 "+n+" 吗？", isYouP:"这是 TA 的专属链接。确认之后，这个链接就绑定你的 Claude 账号，别转发给别人。", isYouBtn:"是我，开始填写",
+    otherLink:n=>"你已经用「"+n+"」的身份填写了，这条是别人的链接。请打开你自己的那条。",
+    copyLink:"复制链接", wa:"WhatsApp", linkCopied:n=>"已复制 "+n+" 的链接", waMsg:(n,u)=>"🎄 圣诞交换礼物\n"+n+"，这是你的专属链接（别转发给别人）。打开后写下你的心愿单，抽签开放后再用同一条链接转转盘：\n"+u,
+    h1:"① 谁会去", h1p:"一行一个名字，你自己也要写进去。", saveNames:"保存名单", namesSaved:"名单已保存", dupNames:n=>"名字重复了："+n+"。加个姓或缩写分开。", tooFew:"至少要 3 个人。",
+    locked:"抽签后名单不能改。要改的话，先按下面的「撤销抽签」。",
+    h2:"② 活动资料（可不填）", saveInfo:"保存活动资料", infoSaved:"活动资料已保存", phDate:"例：12月19日（五）午餐时间", phPlace:"例：办公室会议室", phNote:"例：不要送吃的",
+    h3:"③ 发链接", h3p:"大家都用同一条链接。发到 WhatsApp 群就好，大家打开后输入自己的名字来填写和抽签。", linkCopied1:"链接已复制", waMsg1:u=>"🎄 圣诞交换礼物\n打开这条链接，输入你的名字，写下你的心愿单（不想写也可以按「自由发挥」）。大家都填完后，再用同一条链接转转盘看你要送谁：\n"+u,
+    h4:"④ 填写进度", progress:(a,b)=>a+" / "+b+" 人填好了", stNone:"还没填", stNoWish:"选了名字，还没写心愿单", stOk:"已填好", release:"放开", releaseQ:"放开后这个名字可以重新被选。确定？", orphan:"不在名单里",
+    h5:"⑤ 抽签", drawBtn:"开始抽签", needAll:n=>"还有 "+n+" 人没选名字。全部人都选好名字才能抽签。", noWishWarn:n=>"还没写心愿单："+n+"。可以照样抽，但抽到 TA 的人就要自己猜。",
+    drawn:c=>"已经抽签了（编号 "+c+"）。叫大家再打开同一条链接，转转盘看结果。", drawing:"抽签中……",
+    redraw:"重新抽签", redrawQ:"重新抽签后，之前的结果就不算了。确定？", undo:"撤销抽签，回到填写", undoQ:"撤销后抽签结果作废，大家又可以改心愿单。确定？",
+    pairsH:"查看全部配对（只给主持人看）", pairsP:"按送礼顺序：第 1 个送第 2 个，第 2 个送第 3 个……最后一个送回第 1 个。",
+    thGiver:"送礼人", thTo:"送给", thWish:"TA 的心愿单", copyPairs:"复制配对表", pairsTitle:"🎄 圣诞交换礼物配对（主持人用，别外传）", wantLbl:"心愿单："
   },
   en: {
-    title:"Christmas Gift Swap", subtitle:"Department Christmas Party",
-    rule1b:"Draw 1 person", rule1s:"the wheel picks who you give to", rule2b:"Check their wish list", rule2s:"buy them something from it", rule3s:"gift budget",
-    fine:"Ho ho ho · Merry Christmas", copied:"Copied", copyFail:"Couldn't copy. Select the text by hand.", yes:"Yes", cancel:"Cancel", wheelAria:"Wheel", notWritten:"Not filled in",
+    title:"Christmas Gift Swap", sub:"Department Christmas Party", fine:"Ho ho ho · Merry Christmas",
+    r1b:"Draw 1 person", r1s:"the wheel picks who you give to", r2b:"Check their wish list", r2s:"buy them something from it", r3s:"gift budget",
+    loading:"Loading…", slow:"Can't reach the data yet. Check your connection, or open it again later.", noApi:"The host is still setting this page up. Open it again later.", closed:"The draw has started, so wish lists can't be changed any more.", notAdmin:"This admin link isn't right. Open the correct admin link.", copyAdmin:"Copy my admin link", 
+    noWrite:"You can only view this page for now. Ask the host to set your sharing level to Contributor.", errSave:"Couldn't save. Please try again.",
+    yes:"Yes", cancel:"Cancel", copied:"Copied", copyFail:"Couldn't copy. Select the text by hand.", notWritten:"Not filled in",
     evDate:"Swap day", evPlace:"Where", evNote:"Note",
-    visitor:"Colleagues: please open the private link the host sent you, not this page.",
-    hostEyebrow:"Host page", hostH:"The draw in 3 steps", hostP:"Everything stays on this phone or computer. After the draw, each person gets a private link. Send it to them privately on WhatsApp, and they open it to spin the wheel themselves.",
-    s1:"① Names + wish lists", s1p:"One box per person: their name, plus what they'd like (a few things is fine). You can collect wish lists in the group first and paste them in. Add yourself too.",
-    people:n=>n+(n===1?" person":" people"), phName:"Name", phWant:"Wish list: what they'd like, a few things is fine", addPerson:"+ Add a person", remove:"Remove",
-    s2:"② Swap details", s2p:"These show at the top of everyone's private page.", phDate:"e.g. Fri 19 Dec, lunchtime", phPlace:"e.g. office meeting room", phNote:"e.g. no food, please",
-    s3:"③ Draw + send links",
-    pMin:"You need at least 3 people.", pBlank:"Someone's name is empty.", pDup:n=>"Same name twice: "+n+". Add a surname or an initial.",
-    pNoWish:n=>"No wish list yet: "+n+". You can still draw, but whoever draws them will have to guess.",
-    drawBtn:n=>"Draw and make "+n+" private links", drawOk:"Done! Send each link privately to its person.",
-    linksH:code=>"Private links (draw code "+code+")", linksP:"Each link belongs only to the person named. Send it to them privately on WhatsApp. Don't open other people's links yourself, or you'll see their result.",
-    copyLink:"Copy link", wa:"Send on WhatsApp", linkCopied:n=>"Copied "+n+"'s link",
-    waMsg:(n,u)=>"🎄 Christmas gift swap draw\n"+n+", here's your private link (don't share it):\n"+u,
-    stale:"The list or details changed after the draw, so the links still have the old ones. Press “Redraw” to update.",
-    pairsH:"See all pairs (host only)", pairsP:"In giving order: on swap day, #1 gives to #2, then #2 gives to #3, and so on, until the last one gives back to #1. Keep it to yourself.",
-    thGiver:"Giver", thTo:"Gives to", thWish:"Their wish list", copyPairs:"Copy pair list", pairsCopied:"Pair list copied", pairsTitle:"🎄 Christmas gift swap pairs (host only, keep private)", wantLbl:"Wish list: ",
-    redraw:"Redraw", redrawQ:"After a redraw the old links no longer count, and you'll need to send everyone their new link. Go ahead?",
-    badLink:"This link won't open", badLinkP:"It may not have been copied in full, or it's from the old version. Ask the host for a new one.",
-    prog:["Spin","Buy the gift"], progAria:"Your progress",
-    yourLink:c=>"Your private link · code "+c, introH:n=>"Hi "+n+", spin to see who you're giving to", introP:"The wheel has everyone else's names. This link is only for you, so don't forward it.",
-    spin:"Spin!", spinning:"Spinning…", seeCard:"See their wish list",
+    notReady:"The host is still setting up the list. Open this link again a bit later.",
+    stepsLbl:"Steps", st1:"Your name", st2:"Wish list", st3:"Spin", st1n:"STEP 1", st2n:"STEP 2", st3n:"STEP 3",
+    youAre:"You are ", lockH:"Step 3: the wheel", allIn:"Everyone's in! The wheel appears here once the host starts the draw.",
+    waitH:"✓ Wish list sent", freeMine:"You chose: surprise me, anything is fine 🎁", yourWish:"What you wrote", editWish:"Edit wish list", emptyWish:"Write something first, or press “Surprise me”",
+    waitP:"Once everyone is done and the host starts the draw, open this link again to spin. You can come back and edit it any time before the draw.",
+    pickH:"Who are you?", pickP:"Type your name the way it's written on the host's list. Capitals don't matter.", phName:"Your name", findBtn:"Next", notFound:"That name isn't on the list. Check the spelling, or ask the host how it's written.", takenBy:"Someone already used this name. If it's really you, ask the host to release it.", pickQ:n=>"You're "+n+"?",
+    wishH:n=>"Hi "+n+", write your wish list", wishP:"List a few things you'd like. Whoever draws you buys from it, budget RM30–50.",
+    phWish:"e.g. a thermos, a scented candle, a nice notebook", saveWish:"Save wish list", savedWish:"Wish list saved",
+    wishDone:"Saved. Once everyone has filled theirs in, the host starts the draw. Then open this link again to spin. You can change it any time before the draw.",
+    wishTodo:"Your wish list isn't saved yet.", freeBtn:"Rather not? Surprise me, anything is fine", freeNote:"You chose “Surprise me, anything is fine”. To change it, just write a wish list and save.", savedFree:"Got it: surprise me",
+    freeShow:"They said: surprise me, anything is fine 🎁", stFree:"✓ Surprise me", freeShort:"Surprise me", filled:(a,b)=>a+" of "+b+" people have filled in", lockedWheel:"🔒 The wheel opens once everyone has filled in", wrongName:"Not you? Pick another name", wrongQ:"Let go of this name and pick again?",
+    notIn:"The draw has started, but you're not on the list. Please talk to the host.", noResult:"There's no result for you in this draw. Please talk to the host.",
+    spinH:n=>"Hi "+n+", spin to see who you're giving to", spinP:"The wheel has everyone else's names. Only you can see your result.", spin:"Spin!", spinning:"Spinning…", seeCard:"See their wish list",
     giveTo:"You're giving to", dtWish:"Their wish list", wishEmpty:"They didn't write one. Time for some detective work.", budget:"Budget: RM30–50",
     copyTask:"Copy my task", copiedTask:"Copied. Send it to yourself privately.", doneTip:"Take a screenshot of this card and keep it to yourself.", replay:"Watch the wheel again",
     taskHead:"🎁 Christmas gift swap: my task (keep it secret)", taskTo:"Give to: ", taskWish:"Their wish list: ", taskBudget:"Budget: RM30–50",
-    partyH:"How the exchange works", party:["The host picks anyone to start. They give their gift to the person they drew.","Whoever receives a gift gives out the one they prepared next. Keep going until it comes back to the first person.","If someone can't come on the day, ask them to hand their gift to the host beforehand."]
+    partyH:"How the exchange works", party:["The host picks anyone to start. They give their gift to the person they drew.","Whoever receives a gift gives out the one they prepared next. Keep going until it comes back to the first person.","If someone can't come on the day, ask them to hand their gift to the host beforehand."],
+    hbHost:"🔑 Host admin: only visible through the admin link", hbPreview:"👀 See what colleagues see", hbGuest:"👀 This is exactly what colleagues see", hbBack:"Back to admin",
+    hostH:"Host admin", hostP:"This is your admin link. Only you have it, so don't share it (bookmark it). Colleagues use the link in ③ below and only see three steps: type their name, write a wish list, spin. If you're joining too, type your name above.",
+    useLink:"Please open the private link the host sent you.", needLinks:"Want a private link for each person (optional)?", makeLinks:"Make private links", linksMade:"Private links made", fallbackH:"Private link not working?", fallbackP:"You can type your name below instead.",
+    badToken:"This link doesn't work, maybe the list changed. Ask the host for a new one.",
+    isYouH:n=>"Are you "+n+"?", isYouP:"This is their private link. Once you confirm, it's tied to your Claude account, so don't forward it.", isYouBtn:"Yes, that's me",
+    otherLink:n=>"You've already filled in as “"+n+"”. This link belongs to someone else, so please open your own.",
+    copyLink:"Copy link", wa:"WhatsApp", linkCopied:n=>"Copied "+n+"'s link", waMsg:(n,u)=>"🎄 Christmas gift swap\n"+n+", here's your private link (don't forward it). Open it to write your wish list, then use the same link to spin once the draw opens:\n"+u,
+    h1:"① Who's coming", h1p:"One name per line. Include yourself.", saveNames:"Save the list", namesSaved:"List saved", dupNames:n=>"Same name twice: "+n+". Add a surname or an initial.", tooFew:"You need at least 3 people.",
+    locked:"The list is locked after the draw. To change it, press “Undo the draw” below first.",
+    h2:"② Swap details (optional)", saveInfo:"Save the details", infoSaved:"Details saved", phDate:"e.g. Fri 19 Dec, lunchtime", phPlace:"e.g. office meeting room", phNote:"e.g. no food, please",
+    h3:"③ Send the link", h3p:"Everyone uses the same link. Post it in the WhatsApp group; everyone types their own name to fill in and spin.", linkCopied1:"Link copied", waMsg1:u=>"🎄 Christmas gift swap\nOpen this link, type your name and write your wish list (or press “Surprise me”). Once everyone is done, open the same link again to spin and see who you're giving to:\n"+u,
+    h4:"④ Who's done", progress:(a,b)=>a+" of "+b+" done", stNone:"Not yet", stNoWish:"Picked a name, no wish list yet", stOk:"Done", release:"Release", releaseQ:"Release this name so it can be picked again?", orphan:"Not on the list",
+    h5:"⑤ The draw", drawBtn:"Start the draw", needAll:n=>n+" still haven't picked their name. Everyone needs to before the draw.", noWishWarn:n=>"No wish list yet: "+n+". You can still draw, but whoever draws them will have to guess.",
+    drawn:c=>"The draw is done (code "+c+"). Tell everyone to open the same link again and spin.", drawing:"Drawing…",
+    redraw:"Redraw", redrawQ:"After a redraw the earlier results no longer count. Go ahead?", undo:"Undo the draw", undoQ:"Undoing cancels the results, and everyone can edit their wish list again. Go ahead?",
+    pairsH:"See all pairs (host only)", pairsP:"In giving order: #1 gives to #2, #2 gives to #3, and so on, until the last one gives back to #1.",
+    thGiver:"Giver", thTo:"Gives to", thWish:"Their wish list", copyPairs:"Copy pair list", pairsTitle:"🎄 Christmas gift swap pairs (host only, keep private)", wantLbl:"Wish list: "
   }
 };
-function T(k, ...a){ const v = (I18N[LANG] || I18N.zh)[k]; return typeof v === "function" ? v(...a) : v; }
+let LANG = "zh";
+try{ const v = localStorage.getItem("xmas-swap-lang"); if(v === "en" || v === "zh") LANG = v; }catch(e){}
+const T = (k, ...a) => { const v = I18N[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 
 /* ---------- helpers ---------- */
 function el(tag, props, ...kids){
@@ -280,342 +266,395 @@ function el(tag, props, ...kids){
     else if(k === "value" || k === "disabled") n[k] = v;
     else n.setAttribute(k, v === true ? "" : v);
   }
-  for(const c of kids.flat(2)){ if(c == null || c === false) continue; n.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  for(const c of kids.flat(3)){ if(c == null || c === false) continue; n.append(c.nodeType ? c : document.createTextNode(String(c))); }
   return n;
 }
 const $ = id => document.getElementById(id);
 const str = v => typeof v === "string" ? v : "";
-function textOn(hex){ const h=hex.slice(1); const L=0.2126*parseInt(h.slice(0,2),16)/255+0.7152*parseInt(h.slice(2,4),16)/255+0.0722*parseInt(h.slice(4,6),16)/255; return L>0.55?"#16201C":"#FFFFFF"; }
-function toast(msg){ const t = el("div",{class:"toast",role:"status"}, msg); document.body.append(t); setTimeout(()=>t.remove(), 2400); }
-async function copy(text, ok){
-  try{ await navigator.clipboard.writeText(text); toast(ok||T("copied")); }
-  catch(e){ const ta=el("textarea",{style:"position:fixed;left:0;top:0;opacity:0"}); ta.value=text; document.body.append(ta); ta.select(); let k=false; try{k=document.execCommand("copy");}catch(_){} ta.remove(); toast(k?(ok||T("copied")):T("copyFail")); }
-}
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#fff"; }
+function toast(msg){ document.querySelectorAll(".toast").forEach(x=>x.remove()); const t = el("div",{class:"toast",role:"status"}, msg); document.body.append(t); setTimeout(()=>t.remove(), 2600); }
+async function copy(text, ok){
+  try{ await navigator.clipboard.writeText(text); toast(ok || T("copied")); }
+  catch(e){ const ta = el("textarea",{style:"position:fixed;left:0;top:0;opacity:0"}); ta.value = text; document.body.append(ta); ta.select(); let k = false; try{ k = document.execCommand("copy"); }catch(_){} ta.remove(); toast(k ? (ok || T("copied")) : T("copyFail")); }
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function confirmBtn(label, question, onYes, cls){
   const holder = el("span");
-  const ask = () => holder.replaceChildren(el("span",{class:"confirmbar"}, el("span",{class:"small"},question),
-    el("button",{class:"btn danger",onclick:onYes},T("yes")), el("button",{class:"btn ghost",onclick:reset},T("cancel"))));
-  const reset = () => holder.replaceChildren(el("button",{class:"btn "+(cls||"ghost danger"),onclick:ask}, label));
+  const reset = () => holder.replaceChildren(el("button",{class:"btn "+(cls || "ghost danger"),type:"button",onclick:ask}, label));
+  const ask = () => holder.replaceChildren(el("span",{class:"confirmbar"}, el("span",{class:"small"}, question),
+    el("button",{class:"btn danger small",type:"button",onclick:()=>{ reset(); onYes(); }}, T("yes")), el("button",{class:"btn ghost small",type:"button",onclick:reset}, T("cancel"))));
   reset(); return holder;
 }
-const load = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } };
-const save = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
-
-/* ---------- private links: the result rides in the #fragment (never sent to the server), lightly scrambled so it can't be read at a glance ---------- */
-const SALT = new TextEncoder().encode("ho-ho-ho-colour-swap");
-function packLink(obj){
-  const b = new TextEncoder().encode(JSON.stringify(obj)).map((x,i)=>x ^ SALT[i % SALT.length]);
-  let s = ""; b.forEach(x=>s += String.fromCharCode(x));
-  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-function unpackLink(t){
-  try{
-    let s = t.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "=";
-    const b = Uint8Array.from(atob(s), c=>c.charCodeAt(0)).map((x,i)=>x ^ SALT[i % SALT.length]);
-    const o = JSON.parse(new TextDecoder().decode(b));
-    return o && o.v === 2 && typeof o.n === "string" && typeof o.t === "string" && Array.isArray(o.ns) ? o : null;
-  }catch(e){ return null; }
-}
+const local = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 
 /* ---------- wheel ---------- */
-function Wheel(canvas){
+const TONES = ["#1C5C4A","#EFE8D6","#A8322D"];
+function textOn(hex){ const h = hex.slice(1); const L = 0.2126*parseInt(h.slice(0,2),16)/255 + 0.7152*parseInt(h.slice(2,4),16)/255 + 0.0722*parseInt(h.slice(4,6),16)/255; return L > 0.55 ? "#16201C" : "#FFFFFF"; }
+function star(ctx, x, y, ro, ri, fill){ ctx.beginPath(); for(let i=0;i<10;i++){ const r = i%2 ? ri : ro, a = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(x + r*Math.cos(a), y + r*Math.sin(a)); } ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+function makeWheel(names){
+  const canvas = el("canvas",{role:"img","aria-label":names.join(", ")});
+  const box = el("div",{class:"wheelbox"}, el("div",{class:"pointer"}), canvas);
   const ctx = canvas.getContext("2d");
-  let items = [], rot = Math.random()*Math.PI*2, raf = 0;
+  const tones = names.map((_,i)=>TONES[i%3]); if(names.length % 3 === 1 && names.length > 1) tones[names.length-1] = TONES[1];
+  let rot = Math.random()*Math.PI*2;
   function draw(){
-    const w = canvas.clientWidth || 300, d = window.devicePixelRatio || 1;
-    if(canvas.width !== Math.round(w*d)){ canvas.width = Math.round(w*d); canvas.height = Math.round(w*d); }
+    const w = canvas.clientWidth || 300, d = devicePixelRatio || 1;
+    if(canvas.width !== Math.round(w*d)){ canvas.width = canvas.height = Math.round(w*d); }
     ctx.setTransform(d,0,0,d,0,0);
-    const c = w/2, r = c - 3; ctx.clearRect(0,0,w,w);
-    if(!items.length) return;
-    const line = cssVar("--card"), ink = cssVar("--ink"), s = Math.PI*2/items.length;
-    const fs = Math.max(9, Math.min(17, w/(items.length > 9 ? 24 : 20)));
-    items.forEach((it,i)=>{
+    const c = w/2, r = c - 3, s = Math.PI*2/names.length; ctx.clearRect(0,0,w,w);
+    const fs = Math.max(10, Math.min(17, w/(names.length > 9 ? 24 : 20)));
+    names.forEach((nm,i)=>{
       const a0 = rot + i*s - Math.PI/2;
-      ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,r,a0,a0+s); ctx.closePath();
-      ctx.fillStyle = it.hex; ctx.fill();
-      if(items.length > 1){ ctx.lineWidth = 2; ctx.strokeStyle = line; ctx.stroke(); }
-      ctx.save(); ctx.translate(c,c); ctx.rotate(a0 + s/2);
-      ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = textOn(it.hex);
-      ctx.font = "700 " + fs + "px " + cssVar("--display");
-      ctx.fillText(it.label.length > 9 ? it.label.slice(0,8)+"…" : it.label, r - 10, 0); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,r,a0,a0+s); ctx.closePath(); ctx.fillStyle = tones[i]; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#FFFDF7"; ctx.stroke();
+      ctx.save(); ctx.translate(c,c); ctx.rotate(a0 + s/2); ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = textOn(tones[i]);
+      ctx.font = "700 " + fs + "px Fraunces, 'Songti SC', serif"; ctx.fillText(nm.length > 9 ? nm.slice(0,8)+"…" : nm, r - 10, 0); ctx.restore();
     });
-    ctx.beginPath(); ctx.arc(c,c,r,0,Math.PI*2); ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.globalAlpha=.15; ctx.stroke(); ctx.globalAlpha=1;
-    ctx.beginPath(); ctx.arc(c,c,r*0.15,0,Math.PI*2); ctx.fillStyle = cssVar("--card"); ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = cssVar("--gold"); ctx.stroke();
-    star(ctx, c, c, r*0.11, r*0.045, cssVar("--gold"));
+    ctx.beginPath(); ctx.arc(c,c,r*0.15,0,Math.PI*2); ctx.fillStyle = "#FFFDF7"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#D9A93F"; ctx.stroke();
+    star(ctx, c, c, r*0.11, r*0.045, "#D9A93F");
   }
-  /* every slice stays on the wheel; the spin only ever lands on the slice already drawn for this person */
+  const ro = new ResizeObserver(draw); ro.observe(canvas);
   function spinTo(i, done){
-    cancelAnimationFrame(raf);
-    const n = items.length, s = Math.PI*2/n, T2 = Math.PI*2;
+    const n = names.length, s = Math.PI*2/n, T2 = Math.PI*2;
     const base = -(i+0.5)*s + (Math.random()-0.5)*s*0.6, start = rot;
     const target = base + Math.ceil((start - base)/T2)*T2 + T2*(reduced ? 1 : 6);
     const dur = reduced ? 500 : 4300, t0 = performance.now();
-    const step = now => { const t = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-t,4); rot = start+(target-start)*e; draw();
-      if(t < 1) raf = requestAnimationFrame(step); else { rot = target % T2; done && done(); } };
-    raf = requestAnimationFrame(step);
+    const step = now => { const t = Math.min(1,(now-t0)/dur), e = 1 - Math.pow(1-t,4); rot = start + (target-start)*e; draw();
+      if(t < 1) requestAnimationFrame(step); else { rot = target % T2; done(); } };
+    requestAnimationFrame(step);
   }
-  const ro = new ResizeObserver(draw); ro.observe(canvas);
-  return { set(list){ items = list; draw(); }, spinTo, stop(){ cancelAnimationFrame(raf); ro.disconnect(); } };
-}
-let liveWheels = [];
-function dropWheels(){ liveWheels.forEach(w=>w.stop()); liveWheels = []; }
-function wheelEl(items, mini){
-  const canvas = el("canvas",{role:"img","aria-label":T("wheelAria")});
-  const box = el("div",{class:"wheelbox"+(mini?" mini":"")}, el("div",{class:"pointer"}), canvas);
-  const w = Wheel(canvas); liveWheels.push(w); w.set(items);
-  return {box, wheel:w};
-}
-function nameItems(list){
-  const tones = list.map((_,i)=>NAME_TONES[i%3]);
-  if(list.length % 3 === 1 && list.length > 1) tones[list.length-1] = NAME_TONES[1];
-  return list.map((nm,i)=>({label:nm, hex:tones[i]}));
-}
-function renderProgress(n, labels){
-  const P = $("progress");
-  if(!n){ P.replaceChildren(); return; }
-  P.replaceChildren(el("ol",{class:"prog",style:"grid-template-columns:repeat("+labels.length+",1fr)","aria-label":T("progAria")}, labels.map((t,i)=>el("li",{class: i+1<n ? "done" : i+1===n ? "now" : null, "aria-current": i+1===n ? "step" : null},
-    el("span",{class:"n"}, i+1<n ? "✓" : String(i+1)), el("span",null,t)))));
-}
-function renderEvent(e){
-  const E = $("event"), i = e || {};
-  const rows = [["📅",T("evDate"),i.d],["📍",T("evPlace"),i.p],["📝",T("evNote"),i.x]].filter(r=>str(r[2]).trim());
-  if(!rows.length){ E.replaceChildren(); return; }
-  E.replaceChildren(el("div",{class:"box event"}, el("dl",null, rows.flatMap(([ic,k,v])=>[el("dt",null, ic+" "+k), el("dd",null, str(v).trim())]))));
+  return {box, spinTo};
 }
 
-/* =====================================================================
-   PERSON: opened from a private link (#p=…)
-   ===================================================================== */
-let P = null, pTurn = null;
-const doneKey = () => "xmas-swap-done-" + P.r + "-" + P.n;
-function personView(){
-  renderEvent(P.e);
-  if(pTurn) return;                                   /* never redraw mid-spin */
-  dropWheels();
-  if(load(doneKey(), false)) return showCard();
-  renderProgress(1, T("prog"));
-  const {box, wheel} = wheelEl(nameItems(P.ns), false);
-  const res = el("div",{class:"result"});
-  const btn = el("button",{class:"btn primary big"},T("spin"));
-  $("main").replaceChildren(el("div",{class:"box"},
-    el("p",{class:"eyebrow"},T("yourLink", P.r)),
-    el("h2",null,T("introH", P.n)),
-    el("p",{class:"muted small"},T("introP")),
-    box, res, el("div",{class:"row center"}, btn)));
-  btn.addEventListener("click", ()=>{
-    pTurn = "name"; btn.disabled = true; btn.textContent = T("spinning");
-    wheel.spinTo(Math.max(0, P.ns.indexOf(P.t)), ()=>{
-      res.textContent = "→ " + P.t;
-      btn.disabled = false; btn.textContent = T("seeCard");
-      btn.onclick = ()=>{ pTurn = null; save(doneKey(), true); celebrate(); showCard(); };
-    });
-  }, {once:true});
-}
-const wishOf = () => str(P.w).trim();
-function taskText(){
-  return [T("taskHead"), T("taskTo")+P.t, T("taskWish")+(wishOf()||T("notWritten")), T("taskBudget")].join("\n");
-}
-function showCard(){
-  dropWheels(); renderProgress(2, T("prog"));
-  const bow = el("span",{class:"bow","aria-hidden":"true"});
-  bow.innerHTML = '<svg viewBox="0 0 44 28" width="44" height="28"><path d="M22 14 C14 2 2 2 4 12 C6 20 16 18 22 14Z" fill="#B4232F"/><path d="M22 14 C30 2 42 2 40 12 C38 20 28 18 22 14Z" fill="#B4232F"/><path d="M22 14 L15 27 L19 27 L22 20 L25 27 L29 27Z" fill="#8E1A24"/><circle cx="22" cy="14" r="4" fill="#D9A93F"/></svg>';
-  const card = el("div",{class:"tag"}, bow,
-    el("span",{class:"stringband",style:"background:var(--accent)"}),
-    el("p",{class:"eyebrow"},T("giveTo")),
-    el("div",{class:"to"}, P.t),
-    el("div",{class:"wishbox"}, el("p",{class:"eyebrow"},T("dtWish")), el("p",{class:"wishtext"+(wishOf()?"":" muted")}, wishOf() || T("wishEmpty"))),
-    el("p",{class:"small muted"},T("budget")));
-  $("main").replaceChildren(
-    el("div",{class:"stack"}, card,
-      el("div",{class:"row center"},
-        el("button",{class:"btn",onclick:()=>copy(taskText(),T("copiedTask"))}, T("copyTask")),
-        el("button",{class:"btn ghost",style:"color:var(--snow);border-color:rgba(255,255,255,.3)",onclick:()=>{ save(doneKey(), false); personView(); }}, T("replay"))),
-      el("p",{class:"tip"},T("doneTip"))),
-    el("div",{class:"box"}, el("h3",null,T("partyH")), el("ol",{class:"howto"}, T("party").map(t=>el("li",null,t)))));
-}
-function badLinkView(){
-  renderProgress(0); renderEvent(null);
-  $("main").replaceChildren(el("div",{class:"box"}, el("h3",null,T("badLink")), el("p",{class:"muted small"},T("badLinkP"))));
+/* ---------- server (a Google Apps Script web app; nobody needs to sign in) ---------- */
+const API = "__API_URL__";
+const PAGE = "https://propnexmarketing.github.io/christmas-colour-swap/";
+const readAdminKey = () => { const m = location.hash.match(/^#admin-([A-Za-z0-9]{8,64})$/); return m ? m[1] : null; };
+let adminKey = readAdminKey();
+async function api(action, body){
+  if(!/^https:\/\//.test(API)) throw Object.assign(new Error("noApi"), {code:"noApi"});
+  const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(Object.assign({action}, body || {}, adminKey ? {key:adminKey} : {}))});
+  if(!r.ok) throw Object.assign(new Error("http"), {code:"http"});
+  const j = await r.json();
+  if(j && j.error) throw Object.assign(new Error(j.error), {code:j.error});
+  return j;
 }
 
-/* =====================================================================
-   HOST: plain page, everything kept on this device
-   ===================================================================== */
-const HOST_KEY = "xmas-swap-host";
-let H = load(HOST_KEY, null);
-if(!H || !Array.isArray(H.people)) H = {people:[{name:"",want:""},{name:"",want:""},{name:"",want:""}], info:{d:"",p:"",x:""}, draw:null};
-H.people = H.people.map(p=>({name:str(p.name), want:str(p.want)}));
-if(!H.info) H.info = {d:"",p:"",x:""};
-if(H.draw && !(H.draw.links||[]).every(l=>unpackLink(str(l.url).split("#p=")[1] || ""))) H.draw = null;   /* a draw from the old colour version */
-const saveH = () => save(HOST_KEY, H);
-const sig = () => JSON.stringify([H.people.map(p=>[p.name.trim(),p.want.trim()]), H.info]);
-function problems(){
-  const names = H.people.map(p=>p.name.trim()), n = names.length, out = [];
-  if(n < 3) out.push(T("pMin"));
-  if(names.some(x=>!x)) out.push(T("pBlank"));
-  const seen = new Set(), dup = new Set(); names.filter(Boolean).forEach(x=>{ const k = x.toLowerCase(); if(seen.has(k)) dup.add(x); seen.add(k); });
-  if(dup.size) out.push(T("pDup", [...dup].join(", ")));
-  return out;
+/* ---------- shared state ---------- */
+let st;                 /* counts everyone may see: {total, filled, phase, code, info}; undefined while loading */
+let mine = null;        /* my own record, for the name typed on this device */
+let adm = null;         /* host only: names, wishes, pairs */
+let failed = false, notAdmin = false, spinning = false, meKey = "", hostEditKey = "", editing = false, busy = false;
+let who = local.get("xmas-swap-who") || null;
+let guestView = local.get("xmas-swap-guest") === "1";
+const info = () => (st && st.info) || {};
+const phase = () => (st && st.phase === "drawn") ? "drawn" : "collect";
+const names = () => (adm && adm.cfg && Array.isArray(adm.cfg.names)) ? adm.cfg.names : [];
+const isFilled = c => !!(c && (str(c.wish).trim() || c.free === true));
+const wishLabel = c => str(c && c.wish).trim() || (c && c.free === true ? T("freeShort") : T("notWritten"));
+const wishOfAdm = n => (adm && adm.wishes || []).find(w=>w.name === n) || null;
+const isHost = () => !!adminKey && !!adm;
+function useStatus(j){ if(j && typeof j.total === "number") st = {total:j.total, filled:j.filled, phase:j.phase, code:j.code, info:j.info || {}}; }
+function setWho(n){ who = n; local.set("xmas-swap-who", n || ""); mine = null; editing = false; }
+let again = false;
+async function refresh(){
+  if(busy){ again = true; return; } busy = true;
+  try{
+    if(who){
+      try{ mine = await api("me", {name:who}); useStatus(mine); }
+      catch(e){ if(e.code !== "notFound") throw e; setWho(null); useStatus(await api("status")); }
+    } else useStatus(await api("status"));
+    if(adminKey){
+      try{ adm = await api("admin"); notAdmin = false; }
+      catch(e){ if(e.code === "notAdmin"){ notAdmin = true; adm = null; } else throw e; }
+    }
+    failed = false;
+  }catch(e){ failed = e.code || "http"; }
+  busy = false;
+  renderAll();
+  if(again){ again = false; refresh(); }
 }
-function draw(){
-  const people = H.people.map(p=>({name:p.name.trim(), want:p.want.trim()}));
-  const n = people.length, order = shuffle(people.map((_,i)=>i));
-  const code = Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
-  const e = {d:H.info.d.trim(), p:H.info.p.trim(), x:H.info.x.trim()};
-  const base = location.origin + location.pathname;
-  const links = order.map((gi,k)=>{                                                 /* one big loop: nobody gets themselves, nobody swaps */
-    const g = people[gi], r = people[order[(k+1)%n]];
-    const ns = people.filter((_,i)=>i!==gi).map(p=>p.name).sort((a,b)=>a.localeCompare(b));
-    return {name:g.name, url: base + "#p=" + packLink({v:2, r:code, n:g.name, t:r.name, w:r.want, ns, e})};
-  }).sort((a,b)=>a.name.localeCompare(b.name));
-  H.draw = {code, links, sig:sig(), at:Date.now()}; saveH();
-  toast(T("drawOk")); hostView();
-  setTimeout(()=>{ const L = $("links"); if(L) L.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"}); }, 50);
+function errText(e){ const c = e && e.code; return c === "closed" ? T("closed") : c === "locked" ? T("locked") : c === "dup" ? T("dupNames","") : c === "tooFew" ? T("tooFew") : T("errSave"); }
+async function call(action, body){
+  try{ return await api(action, body); }catch(e){ toast(errText(e)); return null; }
 }
-function personRow(p, i){
-  const name = el("input",{value:p.name, placeholder:T("phName"), maxlength:"30", autocomplete:"off", "aria-label":T("phName")+" "+(i+1), oninput:e=>{ p.name = e.target.value; saveH(); refreshDrawBox(); }});
-  const want = el("textarea",{value:p.want, rows:"2", placeholder:T("phWant"), maxlength:"300", "aria-label":T("phWant")+" "+(i+1), oninput:e=>{ p.want = e.target.value; saveH(); refreshDrawBox(); }});
-  return el("div",{class:"hostrow field"},
-    el("div",{class:"top"}, el("span",{class:"num"}, String(i+1)), name,
-      H.people.length > 1 ? el("button",{class:"btn ghost danger",type:"button",onclick:()=>{ H.people.splice(i,1); saveH(); hostView(); }}, T("remove")) : null),
-    want);
-}
-/* every pair from the links already made, in giving order (one loop back to the start) */
-function pairsInOrder(){
-  const ps = H.draw.links.map(l=>unpackLink(l.url.split("#p=")[1] || "")).filter(Boolean);
-  const by = new Map(ps.map(p=>[p.n, p])), out = [];
-  let cur = ps[0];
-  while(cur && out.length < ps.length && !out.includes(cur)){ out.push(cur); cur = by.get(cur.t); }
-  ps.forEach(p=>{ if(!out.includes(p)) out.push(p); });
-  return out;
-}
-function pairsBox(){
-  const rows = pairsInOrder();
-  const text = () => [T("pairsTitle")].concat(rows.map((p,i)=>(i+1)+". "+p.n+" → "+p.t+" · "+T("wantLbl")+(str(p.w).trim() || T("notWritten")))).join("\n");
-  return el("details",{class:"stack"},
-    el("summary",null,T("pairsH")),
-    el("p",{class:"small muted"},T("pairsP")),
-    el("table",{class:"pairs"},
-      el("thead",null, el("tr",null, el("th",null,"#"), el("th",null,T("thGiver")), el("th",null,T("thTo")), el("th",null,T("thWish")))),
-      el("tbody",null, rows.map((p,i)=>el("tr",null,
-        el("td",{class:"n"}, String(i+1)),
-        el("td",null, el("b",null,p.n)),
-        el("td",null, el("b",null,p.t)),
-        el("td",{class:"wish"}, str(p.w).trim() || T("notWritten")))))),
-    el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>copy(text(), T("pairsCopied"))}, T("copyPairs"))));
-}
-function drawBox(){
-  const probs = problems(), n = H.people.length, kids = [el("h3",null,T("s3"))];
-  if(probs.length) kids.push(el("div",{class:"notice warn"}, probs.map(t=>el("p",null,t))));
-  const noWish = H.people.filter(p=>p.name.trim() && !p.want.trim()).map(p=>p.name.trim());
-  if(noWish.length) kids.push(el("div",{class:"notice"}, el("p",{class:"small"}, T("pNoWish", noWish.join(", ")))));
-  if(!H.draw){
-    kids.push(el("div",{class:"row"}, el("button",{class:"btn primary big",disabled:probs.length>0,onclick:draw}, T("drawBtn", n))));
-  } else {
-    if(H.draw.sig !== sig()) kids.push(el("div",{class:"notice warn"}, T("stale")));
-    kids.push(el("div",{id:"links",class:"stack"},
-      el("h3",null, T("linksH", H.draw.code)),
-      el("p",{class:"small muted"}, T("linksP")),
-      el("div",null, H.draw.links.map(l=>el("div",{class:"linkrow"}, el("b",null,l.name),
-        el("span",{class:"row"},
-          el("button",{class:"btn",type:"button",onclick:()=>copy(l.url, T("linkCopied", l.name))}, T("copyLink")),
-          el("a",{class:"btn wa",href:"https://wa.me/?text="+encodeURIComponent(T("waMsg", l.name, l.url)),target:"_blank",rel:"noopener"}, T("wa"))))))));
-    kids.push(pairsBox());
-    kids.push(el("div",{class:"row"}, confirmBtn(T("redraw"), T("redrawQ"), ()=>{ if(problems().length){ hostView(); return; } draw(); })));
-  }
-  return el("div",{class:"box",id:"drawbox"}, ...kids);
-}
-function refreshDrawBox(){ const d = $("drawbox"); if(d) d.replaceWith(drawBox()); }
-function hostView(){
-  renderProgress(0); renderEvent(null);
-  const info = (k, ph) => el("input",{value:H.info[k], placeholder:ph, maxlength:k==="x"?"200":"80", autocomplete:"off", oninput:e=>{ H.info[k] = e.target.value; saveH(); refreshDrawBox(); }});
-  $("main").replaceChildren(
-    el("p",{class:"visitor"}, T("visitor")),
-    el("div",{class:"box"}, el("p",{class:"eyebrow"},T("hostEyebrow")), el("h2",null,T("hostH")), el("p",{class:"small muted"},T("hostP"))),
-    el("div",{class:"box"},
-      el("div",{class:"row",style:"justify-content:space-between"}, el("h3",null,T("s1")), el("span",{class:"count"}, T("people", H.people.length))),
-      el("p",{class:"small muted"},T("s1p")),
-      el("div",{class:"stack"}, H.people.map(personRow)),
-      el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>{ H.people.push({name:"",want:""}); saveH(); hostView(); const ins = document.querySelectorAll(".hostrow .top input"); ins[ins.length-1].focus(); }}, T("addPerson")))),
-    el("div",{class:"box"}, el("h3",null,T("s2")), el("p",{class:"small muted"},T("s2p")),
-      el("div",{class:"field"}, el("label",null,T("evDate")), info("d", T("phDate"))),
-      el("div",{class:"field"}, el("label",null,T("evPlace")), info("p", T("phPlace"))),
-      el("div",{class:"field"}, el("label",null,T("evNote")), info("x", T("phNote")))),
-    drawBox());
+function updateLive(){
+  const a = st ? st.filled : 0, b = st ? st.total : 0;
+  document.querySelectorAll(".livecount").forEach(e=>e.textContent = T("filled", a, b));
+  document.querySelectorAll(".livebar").forEach(e=>e.style.width = (b ? Math.round(a/b*100) : 0) + "%");
+  document.querySelectorAll(".livewait").forEach(e=>e.textContent = a >= b && b ? T("allIn") : T("lockedWheel"));
 }
 
-/* ---------- static text + language ---------- */
+/* the participant page is three steps: ① your name ② your wish list ③ the wheel (locked until the draw) */
+function stepsBar(now){
+  const lockedWheel = phase() !== "drawn";
+  return el("ol",{class:"steps","aria-label":T("stepsLbl")}, [T("st1"), T("st2"), T("st3")].map((t,i)=>{
+    const n = i + 1, done = n < now, locked = n === 3 && lockedWheel && !done && n !== now;
+    return el("li",{class:"step " + (done ? "done" : n === now ? "now" : locked ? "lock" : ""), "aria-current": n === now ? "step" : null},
+      el("span",{class:"n","aria-hidden":"true"}, done ? "✓" : locked ? "🔒" : String(n)), el("span",null,t));
+  }));
+}
+function whoLine(n){
+  return el("div",{class:"whoami"}, el("span",null, T("youAre"), el("b",null,n)),
+    el("button",{class:"btn ghost small",type:"button",onclick:()=>{ setWho(null); renderMe(true); }}, T("wrongName")));
+}
+function lockCard(){
+  return el("div",{class:"box lockbox"}, el("div",{class:"lockicon","aria-hidden":"true"},"🎡"),
+    el("h2",null,T("lockH")), el("p",{class:"small muted livewait"}),
+    el("p",{class:"bigcount livecount"}), el("div",{class:"meter"}, el("span",{class:"livebar",style:"width:0"})));
+}
+function waitView(){
+  const text = str(mine.wish).trim() || T("freeMine");
+  return el("div",{class:"box"}, el("p",{class:"stepnum"},T("st2n")), el("h2",null,T("waitH")),
+    el("div",{class:"wishbox"}, el("p",{class:"eyebrow"},T("yourWish")), el("p",{class:"wishtext"}, text)),
+    el("p",{class:"muted small"},T("waitP")),
+    el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>{ editing = true; renderMe(true); }}, T("editWish"))));
+}
+
+/* ---------- event + static ---------- */
 function renderStatic(){
   document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
-  $("t-title").textContent = T("title"); $("t-sub").textContent = T("subtitle"); $("t-fine").textContent = T("fine");
+  $("t-title").textContent = T("title"); $("t-sub").textContent = T("sub"); $("t-fine").textContent = T("fine");
   $("rules").replaceChildren(
-    el("div",{class:"rule"}, el("b",null,T("rule1b")), el("span",null,T("rule1s"))),
-    el("div",{class:"rule"}, el("b",null,T("rule2b")), el("span",null,T("rule2s"))),
-    el("div",{class:"rule"}, el("b",null,"RM30–50"), el("span",null,T("rule3s"))));
+    el("div",{class:"rule"}, el("b",null,T("r1b")), el("span",null,T("r1s"))),
+    el("div",{class:"rule"}, el("b",null,T("r2b")), el("span",null,T("r2s"))),
+    el("div",{class:"rule"}, el("b",null,"RM30–50"), el("span",null,T("r3s"))));
   document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
 }
-function route(){
-  const m = location.hash.match(/^#p=([A-Za-z0-9_-]+)/);
-  if(m){ P = unpackLink(m[1]); pTurn = null; if(P) personView(); else badLinkView(); }
-  else { P = null; hostView(); }
+function renderEvent(){
+  const i = info(), rows = [["📅",T("evDate"),i.d],["📍",T("evPlace"),i.p],["📝",T("evNote"),i.x]].filter(r=>str(r[2]).trim());
+  $("event").replaceChildren(rows.length ? el("div",{class:"box event"}, el("dl",null, rows.map(([ic,k,v])=>[el("dt",null, ic+" "+k), el("dd",null, str(v).trim())]))) : "");
 }
+function msgBox(text){ return el("div",{class:"box"}, el("p",{class:"muted"}, text)); }
+
+/* ---------- my part ---------- */
+const doneKey = () => "xmas-swap-done-" + (st && st.code) + "-" + (mine && mine.name);
+function renderMe(force){
+  if(spinning) return;
+  let key, build;
+  const cur = mine && mine.name ? mine.name : null;
+  if(failed === "noApi"){ key = "noapi"; build = () => msgBox(T("noApi")); }
+  else if(st === undefined){ key = failed ? "slow" : "loading"; build = () => msgBox(failed ? T("slow") : T("loading")); }
+  else if(st.total < 3){ key = "notready"; build = () => msgBox(T("notReady")); }
+  else if(who && !cur){ key = "loading"; build = () => msgBox(T("loading")); }
+  else if(!cur){ key = "pick|" + phase(); build = () => el("div",{class:"stack"}, stepsBar(1), el("div",{class:"box"}, pickView()), phase() === "collect" ? lockCard() : null); }
+  else if(phase() === "collect"){
+    const s2 = str(mine.wish).trim() ? 1 : mine.free === true ? 2 : 0;
+    if(!s2) editing = false;
+    key = "c|" + cur + "|" + s2 + "|" + editing + "|" + str(mine.wish);
+    build = () => (s2 && !editing) ? el("div",{class:"stack"}, stepsBar(3), whoLine(cur), waitView(), lockCard())
+                                  : el("div",{class:"stack"}, stepsBar(2), whoLine(cur), wishView(cur), lockCard());
+  }
+  else if(!mine.result || mine.result.code !== st.code){ key = "noresult"; build = () => el("div",{class:"stack"}, whoLine(cur), msgBox(T("noResult"))); }
+  else if(local.get(doneKey()) === "1"){ const r = mine.result; key = "card|" + st.code + "|" + cur + "|" + r.to + "|" + str(r.wish) + "|" + r.free; build = () => el("div",{class:"stack"}, stepsBar(4), cardView()); }
+  else { key = "spin|" + st.code + "|" + cur; build = () => el("div",{class:"stack"}, stepsBar(3), whoLine(cur), spinView(cur)); }
+  if(force || key !== meKey){ meKey = key; $("me").replaceChildren(build()); }
+  updateLive();
+}
+function pickView(){
+  const inp = el("input",{placeholder:T("phName"), maxlength:"40", autocomplete:"off", "aria-label":T("phName")});
+  const out = el("div"), go = el("button",{class:"btn primary",type:"submit"}, T("findBtn"));
+  const submit = async ev => {
+    ev.preventDefault();
+    if(!inp.value.trim()) return;
+    go.disabled = true;
+    let n = null;
+    try{ n = (await api("find", {typed:inp.value})).name; }
+    catch(e){ go.disabled = false; out.replaceChildren(el("p",{class:"notice warn"}, e.code === "notFound" ? T("notFound") : T("errSave"))); return; }
+    go.disabled = false;
+    out.replaceChildren(el("div",{class:"confirmbar"}, el("b",null,T("pickQ", n)),
+      el("button",{class:"btn primary small",type:"button",onclick:()=>{ setWho(n); renderMe(true); refresh(); }}, T("yes")),
+      el("button",{class:"btn ghost small",type:"button",onclick:()=>out.replaceChildren()}, T("cancel"))));
+  };
+  return el("form",{class:"stack",onsubmit:submit},
+    el("p",{class:"stepnum"},T("st1n")), el("h2",null,T("pickH")), el("p",{class:"muted small"},T("pickP")),
+    el("div",{class:"row"}, el("div",{style:"flex:1 1 200px"}, inp), go),
+    out);
+}
+function wishView(n){
+  const ta = el("textarea",{rows:"4", maxlength:"400", placeholder:T("phWish"), "aria-label":T("wishH", n)}); ta.value = str(mine.wish);
+  const save = async body => { const j = await call("save", Object.assign({name:n}, body)); if(j){ mine = j; useStatus(j); editing = false; renderAll(); } return !!j; };
+  const btn = el("button",{class:"btn primary big",type:"button",onclick:async()=>{
+    const w = ta.value.trim(); if(!w){ ta.focus(); toast(T("emptyWish")); return; }
+    btn.disabled = true; if(await save({wish:w, free:false})) toast(T("savedWish")); btn.disabled = false;
+  }}, T("saveWish"));
+  const freeB = el("button",{class:"btn",type:"button",onclick:async()=>{
+    freeB.disabled = true; if(await save({wish:"", free:true})) toast(T("savedFree")); freeB.disabled = false;
+  }}, T("freeBtn"));
+  return el("div",{class:"box"},
+    el("p",{class:"stepnum"},T("st2n")), el("h2",null,T("wishH", n)), el("p",{class:"muted small"},T("wishP")),
+    el("div",{class:"field"}, ta), el("div",{class:"row"}, btn, freeB),
+    editing ? el("div",{class:"row"}, el("button",{class:"btn ghost small",type:"button",onclick:()=>{ editing = false; renderMe(true); }}, T("cancel"))) : null);
+}
+function spinView(me){
+  const result = mine.result, others = (mine.wheel || []).slice().sort((a,b)=>a.localeCompare(b));
+  const w = makeWheel(others), res = el("div",{class:"result"});
+  const btn = el("button",{class:"btn primary big",type:"button"}, T("spin"));
+  btn.addEventListener("click", ()=>{
+    spinning = true; btn.disabled = true; btn.textContent = T("spinning");
+    w.spinTo(Math.max(0, others.indexOf(result.to)), ()=>{
+      res.textContent = "→ " + result.to; btn.disabled = false; btn.textContent = T("seeCard");
+      btn.onclick = ()=>{ spinning = false; local.set(doneKey(), "1"); celebrate(); renderMe(true); scrollTo({top:0,behavior:reduced?"auto":"smooth"}); };
+    });
+  }, {once:true});
+  return el("div",{class:"box"}, el("p",{class:"stepnum"},T("st3n")), el("h2",null,T("spinH", me)), el("p",{class:"muted small"},T("spinP")), w.box, res, el("div",{class:"row center"}, btn));
+}
+function cardView(){
+  const r = mine.result, wish = str(r.wish).trim() || (r.free === true ? T("freeShow") : "");
+  const bow = el("span",{class:"bow","aria-hidden":"true"});
+  bow.innerHTML = '<svg viewBox="0 0 44 28" width="44" height="28"><path d="M22 14 C14 2 2 2 4 12 C6 20 16 18 22 14Z" fill="#B4232F"/><path d="M22 14 C30 2 42 2 40 12 C38 20 28 18 22 14Z" fill="#B4232F"/><path d="M22 14 L15 27 L19 27 L22 20 L25 27 L29 27Z" fill="#8E1A24"/><circle cx="22" cy="14" r="4" fill="#D9A93F"/></svg>';
+  const task = () => [T("taskHead"), T("taskTo")+r.to, T("taskWish")+(wish || T("notWritten")), T("taskBudget")].join("\n");
+  return el("div",{class:"stack"},
+    el("div",{class:"tag"}, bow, el("span",{class:"band"}),
+      el("p",{class:"eyebrow"},T("giveTo")), el("div",{class:"to"}, r.to),
+      el("div",{class:"wishbox"}, el("p",{class:"eyebrow"},T("dtWish")), el("p",{class:"wishtext"+(wish?"":" muted")}, wish || T("wishEmpty"))),
+      el("p",{class:"small muted"},T("budget"))),
+    el("div",{class:"row center"},
+      el("button",{class:"btn",type:"button",onclick:()=>copy(task(), T("copiedTask"))}, T("copyTask")),
+      el("button",{class:"btn onnight",type:"button",onclick:()=>{ local.set(doneKey(), "0"); renderMe(true); }}, T("replay"))),
+    el("p",{class:"tip"},T("doneTip")),
+    el("div",{class:"box"}, el("h3",null,T("partyH")), el("ol",{class:"howto"}, T("party").map(t=>el("li",null,t)))));
+}
+
+/* ---------- host desk (only on the admin link) ---------- */
+function renderHost(){
+  const H = $("host"), B = $("hostbar");
+  if(adminKey && notAdmin){ B.replaceChildren(el("div",{class:"hostbar"}, el("span",null,T("notAdmin")))); H.replaceChildren(); hostEditKey = ""; return; }
+  if(!isHost()){ B.replaceChildren(); H.replaceChildren(); hostEditKey = ""; return; }
+  B.replaceChildren(el("div",{class:"hostbar" + (guestView ? " guest" : "")}, el("span",null, guestView ? T("hbGuest") : T("hbHost")),
+    el("button",{class:"btn small",type:"button",onclick:()=>{ guestView = !guestView; local.set("xmas-swap-guest", guestView ? "1" : "0"); hostEditKey = ""; renderHost(); scrollTo({top:0}); }}, guestView ? T("hbBack") : T("hbPreview"))));
+  if(guestView){ H.replaceChildren(); hostEditKey = ""; return; }
+  /* the editors are rebuilt only when the phase or language changes, so typing is never lost */
+  const k = phase() + "|" + LANG;
+  if(k !== hostEditKey){
+    hostEditKey = k;
+    H.replaceChildren(
+      el("div",{class:"box host"}, el("h2",null,T("hostH")), el("p",{class:"muted small"},T("hostP")),
+        el("div",{class:"row"}, el("button",{class:"btn small",type:"button",onclick:()=>copy(PAGE + "#admin-" + adminKey, T("linkCopied1"))}, T("copyAdmin")))),
+      namesEditor(), infoEditor(),
+      el("div",{class:"box host"}, el("h3",null,T("h3")), el("p",{class:"small"},T("h3p")),
+        el("p",{class:"small",style:"font-family:ui-monospace,monospace;overflow-wrap:anywhere"}, PAGE),
+        el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>copy(PAGE, T("linkCopied1"))}, T("copyLink")),
+          el("a",{class:"btn wa",href:"https://wa.me/?text="+encodeURIComponent(T("waMsg1", PAGE)),target:"_blank",rel:"noopener"}, T("wa")))),
+      el("div",{id:"hostlive",class:"stack"}));
+  }
+  $("hostlive").replaceChildren(progressBox(), drawBox());
+}
+async function hostDo(action, body, okMsg){
+  const j = await call(action, body);
+  if(j){ adm = j; if(okMsg) toast(okMsg); await refresh(); }
+  return j;
+}
+function namesEditor(){
+  const ta = el("textarea",{rows:"8", "aria-label":T("h1")}); ta.value = names().join("\n");
+  const msg = el("div"), locked = phase() === "drawn";
+  if(locked) ta.disabled = true;
+  return el("div",{class:"box host"},
+    el("div",{class:"row",style:"justify-content:space-between"}, el("h3",null,T("h1")), el("span",{class:"count"}, String(names().length))),
+    el("p",{class:"muted small"}, locked ? T("locked") : T("h1p")), ta, msg,
+    locked ? null : el("div",{class:"row"}, el("button",{class:"btn primary",type:"button",onclick:async()=>{
+      const list = ta.value.split(/\n|,|，/).map(s=>s.trim().slice(0,30)).filter(Boolean);
+      const seen = new Set(), dup = []; list.forEach(n=>{ const l = n.toLowerCase(); if(seen.has(l)) dup.push(n); seen.add(l); });
+      if(dup.length){ msg.replaceChildren(el("p",{class:"notice warn"}, T("dupNames", dup.join(", ")))); return; }
+      if(list.length < 3){ msg.replaceChildren(el("p",{class:"notice warn"}, T("tooFew"))); return; }
+      msg.replaceChildren();
+      if(await hostDo("setNames", {names:list}, T("namesSaved"))) ta.value = list.join("\n");
+    }}, T("saveNames"))));
+}
+function infoEditor(){
+  const i = info();
+  const f = (k, ph, lbl) => { const inp = el("input",{value:str(i[k]), placeholder:ph, maxlength:k==="x"?"200":"80", autocomplete:"off"}); return [inp, el("div",{class:"field"}, el("label",null,lbl), inp)]; };
+  const [d, dF] = f("d", T("phDate"), T("evDate")), [p, pF] = f("p", T("phPlace"), T("evPlace")), [x, xF] = f("x", T("phNote"), T("evNote"));
+  return el("div",{class:"box host"}, el("h3",null,T("h2")), dF, pF, xF,
+    el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>hostDo("setInfo", {info:{d:d.value.trim(), p:p.value.trim(), x:x.value.trim()}}, T("infoSaved"))}, T("saveInfo"))));
+}
+function progressBox(){
+  const list = names(), done = list.filter(n=>isFilled(wishOfAdm(n))).length;
+  const rows = list.map(n=>{
+    const c = wishOfAdm(n);
+    const st2 = !isFilled(c) ? el("span",{class:"st no"},T("stNone")) : str(c.wish).trim() ? el("span",{class:"st ok"},"✓ "+T("stOk")) : el("span",{class:"st ok"},T("stFree"));
+    return el("tr",null, el("td",null, el("b",null,n), isFilled(c) ? el("div",{class:"small muted"}, wishLabel(c)) : null), el("td",{style:"text-align:right;vertical-align:top"}, st2));
+  });
+  return el("div",{class:"box host"},
+    el("div",{class:"row",style:"justify-content:space-between"}, el("h3",null,T("h4")), el("span",{class:"count"}, T("progress", done, list.length))),
+    el("table",null, el("tbody",null, rows)));
+}
+function drawBox(){
+  const list = names(), noWish = list.filter(n=>!isFilled(wishOfAdm(n)));
+  const kids = [el("h3",null,T("h5"))];
+  const doDraw = async b => { b.disabled = true; b.textContent = T("drawing"); if(!(await hostDo("draw"))){ b.disabled = false; b.textContent = T("drawBtn"); } };
+  if(phase() === "collect"){
+    if(list.length < 3) kids.push(el("p",{class:"notice warn"}, T("tooFew")));
+    if(noWish.length) kids.push(el("p",{class:"notice"}, T("noWishWarn", noWish.join(", "))));
+    const b = el("button",{class:"btn primary big",type:"button",disabled: list.length < 3,onclick:()=>doDraw(b)}, T("drawBtn"));
+    kids.push(el("div",{class:"row"}, b));
+  } else {
+    kids.push(el("p",{class:"notice ok"}, T("drawn", st.code)));
+    const ps = Array.isArray(adm.order) ? adm.order : [];
+    if(ps.length){
+      const wl = p => wishLabel(wishOfAdm(p.to));
+      const text = () => [T("pairsTitle")].concat(ps.map((p,i)=>(i+1)+". "+p.from+" → "+p.to+" · "+T("wantLbl")+wl(p))).join("\n");
+      kids.push(el("details",{class:"stack"}, el("summary",null,T("pairsH")), el("p",{class:"small muted"},T("pairsP")),
+        el("table",{class:"stackt"}, el("thead",null, el("tr",null, el("th",null,"#"), el("th",null,T("thGiver")), el("th",null,T("thTo")), el("th",null,T("thWish")))),
+          el("tbody",null, ps.map((p,i)=>el("tr",null, el("td",{class:"st"}, String(i+1)), el("td",null, el("b",null,p.from)), el("td",null, el("b",null,"→ "+p.to)), el("td",{class:"wish"}, wl(p)))))),
+        el("div",{class:"row"}, el("button",{class:"btn",type:"button",onclick:()=>copy(text())}, T("copyPairs")))));
+    }
+    const rb = el("span");
+    rb.append(confirmBtn(T("redraw"), T("redrawQ"), ()=>{ const b = el("button",{class:"btn"}); rb.replaceChildren(b); doDraw(b); }));
+    kids.push(el("div",{class:"row"}, rb, confirmBtn(T("undo"), T("undoQ"), ()=>hostDo("undo"))));
+  }
+  return el("div",{class:"box host"}, ...kids);
+}
+
+function renderAll(){ renderEvent(); renderMe(); renderHost(); }
+
+/* ---------- start ---------- */
 document.querySelectorAll("#lang button").forEach(b=>b.addEventListener("click", ()=>{
-  const l = b.dataset.lang; if(l === LANG) return;
-  LANG = l; try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
-  renderStatic();
-  if(P){ if(!pTurn) personView(); else renderEvent(P.e); } else if(location.hash.startsWith("#p=")) badLinkView(); else hostView();
+  if(b.dataset.lang === LANG) return; LANG = b.dataset.lang; local.set("xmas-swap-lang", LANG);
+  renderStatic(); renderEvent(); renderMe(true); hostEditKey = ""; renderHost();
 }));
-addEventListener("hashchange", route);
+addEventListener("hashchange", ()=>{ adminKey = readAdminKey(); adm = null; notAdmin = false; hostEditKey = ""; refresh(); });
+function start(){
+  renderStatic(); renderMe();
+  refresh();
+  /* keep the count and the draw fresh: every 20 s while the page is in front, and on coming back to it */
+  setInterval(()=>{ if(document.visibilityState === "visible" && !spinning) refresh(); }, 20000);
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") refresh(); });
+}
 
 /* ---------- Christmas dressing ---------- */
-function star(ctx, x, y, ro, ri, fill){
-  ctx.beginPath();
-  for(let i=0;i<10;i++){ const r = i%2 ? ri : ro, a = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(x + r*Math.cos(a), y + r*Math.sin(a)); }
-  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-}
 function hangLights(){
   const wire = document.querySelector(".lights .wire"), box = document.querySelector(".lights");
-  if(!wire || !box) return;
   const cols = ["#E63946","#F4C430","#3FB37F","#FFF6DA","#4D8DF7"], n = 13, len = wire.getTotalLength();
-  for(let i=0;i<n;i++){
-    const p = wire.getPointAtLength(len*(i+0.5)/n), col = cols[i%cols.length];
-    box.append(el("span",{class:"bulb",style:"position:absolute;left:calc("+(p.x/6)+"% - 5px);top:"+(p.y+2)+"px;width:10px;height:14px;border-radius:50% 50% 45% 45%;background:"+col+";box-shadow:0 0 10px 2px "+col+"99;border-top:3px solid #2F5A45"}));
-  }
+  for(let i=0;i<n;i++){ const p = wire.getPointAtLength(len*(i+0.5)/n), col = cols[i%cols.length];
+    box.append(el("span",{class:"bulb",style:"position:absolute;left:calc("+(p.x/6)+"% - 5px);top:"+(p.y+2)+"px;width:10px;height:14px;border-radius:50% 50% 45% 45%;background:"+col+";box-shadow:0 0 10px 2px "+col+"99;border-top:3px solid #2F5A45"})); }
 }
 function snowfall(){
-  const cv = $("snow"), ctx = cv.getContext("2d");
-  let W = 0, H = 0, flakes = [];
-  const size = () => { const d = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); };
+  const cv = $("snow"), ctx = cv.getContext("2d"); let W = 0, Hh = 0; const flakes = [];
+  const size = () => { const d = devicePixelRatio || 1; W = innerWidth; Hh = innerHeight; cv.width = W*d; cv.height = Hh*d; ctx.setTransform(d,0,0,d,0,0); };
   size(); addEventListener("resize", size);
-  const count = Math.round(Math.min(90, W*H/9000));
-  for(let i=0;i<count;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:0.8+Math.random()*2.2, s:0.25+Math.random()*0.7, d:Math.random()*Math.PI*2});
-  const paint = () => { ctx.clearRect(0,0,W,H); ctx.fillStyle = "rgba(255,255,255,.75)";
-    flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); }); };
+  for(let i=0;i<Math.round(Math.min(90, W*Hh/9000));i++) flakes.push({x:Math.random()*W, y:Math.random()*Hh, r:0.8+Math.random()*2.2, s:0.25+Math.random()*0.7, d:Math.random()*6});
+  const paint = () => { ctx.clearRect(0,0,W,Hh); ctx.fillStyle = "rgba(255,255,255,.75)"; flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); }); };
   if(reduced){ paint(); return; }
-  const tick = () => { flakes.forEach(f=>{ f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d)*0.3; if(f.y > H+4){ f.y = -4; f.x = Math.random()*W; } }); paint(); requestAnimationFrame(tick); };
+  const tick = () => { flakes.forEach(f=>{ f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d)*0.3; if(f.y > Hh+4){ f.y = -4; f.x = Math.random()*W; } }); paint(); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
 function celebrate(){
   if(reduced) return;
-  const cv = $("confetti"), ctx = cv.getContext("2d"), d = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
-  cv.hidden = false; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+  const cv = $("confetti"), ctx = cv.getContext("2d"), d = devicePixelRatio || 1, W = innerWidth, Hh = innerHeight;
+  cv.hidden = false; cv.width = W*d; cv.height = Hh*d; ctx.setTransform(d,0,0,d,0,0);
   const cols = ["#B4232F","#D9A93F","#1C5C4A","#FFF6DA","#E63946"];
-  const bits = Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3, y:H*.35, vx:(Math.random()-.5)*9, vy:-Math.random()*10-3, w:5+Math.random()*5, h:8+Math.random()*6, a:Math.random()*6, va:(Math.random()-.5)*.3, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const bits = Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3, y:Hh*.35, vx:(Math.random()-.5)*9, vy:-Math.random()*10-3, w:5+Math.random()*5, h:8+Math.random()*6, a:Math.random()*6, va:(Math.random()-.5)*.3, c:cols[Math.floor(Math.random()*cols.length)]}));
   const t0 = performance.now();
-  const tick = now => {
-    ctx.clearRect(0,0,W,H);
+  const tick = now => { ctx.clearRect(0,0,W,Hh);
     bits.forEach(b=>{ b.vy += .28; b.x += b.vx; b.y += b.vy; b.a += b.va; ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.a); ctx.fillStyle = b.c; ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h); ctx.restore(); });
-    if(now - t0 < 2600) requestAnimationFrame(tick); else { ctx.clearRect(0,0,W,H); cv.hidden = true; }
-  };
+    if(now - t0 < 2600) requestAnimationFrame(tick); else { ctx.clearRect(0,0,W,Hh); cv.hidden = true; } };
   requestAnimationFrame(tick);
 }
-hangLights(); snowfall();
-renderStatic(); route();
-})();
+hangLights(); snowfall(); start();
+}
 </script>
 </body>
 </html>
